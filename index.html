@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reino dos Climas</title>
+<meta name="description" content="Uma aventura pelos mistérios da Meteorologia.">
+<meta name="theme-color" content="#0b1633">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='21' cy='11' r='8' fill='%23ffc83d'/%3E%3Cpath d='M8 27a6 6 0 0 1 0-12 8 8 0 0 1 15 2 5 5 0 0 1 1 10z' fill='%23fff' stroke='%235aa9d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(circle at 20% 15%,#26407e55,transparent 45%),radial-gradient(circle at 85% 80%,#59338855,transparent 45%),#0a1330;color:#eef5ff;font-family:Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+h1,h2,h3,button,.f{font-family:Fredoka,system-ui,sans-serif}
+[hidden]{display:none!important}
+#stage{position:absolute;overflow:hidden;border-radius:14px;box-shadow:0 10px 60px #0009,0 0 0 1px #9fc6ff33}
+#cv{display:block;width:100%;height:100%;touch-action:none}
+#top{position:absolute;top:1.6%;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+#top button{background:#12234fcc;border:1px solid #a9ccff44;border-radius:99px;padding:5px 13px;font-size:14px;font-weight:500;cursor:pointer;min-height:32px;white-space:nowrap}
+.small #top button{padding:4px 9px;font-size:12px}
+button:focus-visible,input:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+#dlg{position:absolute;left:3%;right:3%;bottom:3%;min-height:25%;background:#0e1c44ee;border:1.5px solid #a9ccff55;border-radius:18px;padding:22px 20px 22px;font-size:clamp(14px,2.3vmin,20px);line-height:1.4;font-weight:600;cursor:pointer;box-shadow:0 8px 30px #0007}
+#who{position:absolute;top:-14px;left:18px;padding:3px 15px;border-radius:99px;font-family:Fredoka;font-weight:600;color:#0c1738}
+#more{position:absolute;right:16px;bottom:6px;color:#ffd76a;animation:bo 1s infinite}
+@keyframes bo{50%{transform:translateY(3px)}}
+#modal{position:fixed;inset:0;display:flex;overflow:auto;padding:12px;z-index:5;background:#050b2066}
+#modal.clear{background:none}
+.pn{margin:auto;width:min(640px,100%);background:linear-gradient(160deg,#16295cf2,#0c1839f5);border:1.5px solid #a9ccff4d;border-radius:24px;padding:clamp(16px,3vmin,28px);box-shadow:0 18px 60px #0009,inset 0 1px 0 #ffffff2e;animation:pop .22s}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.pn h2{font-weight:600;color:#ffdd80;font-size:clamp(20px,3.6vmin,28px);line-height:1.2;text-wrap:balance}
+.pn h3{font-weight:500;font-size:16px;color:#a5d4ff;margin:14px 0 6px}
+.pn p,.pn li{font-size:16px;line-height:1.5;margin-top:8px}
+.pn ul{padding-left:20px}
+.sub{color:#a9c5ee;font-weight:700;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:center}
+.b{border:0;border-radius:99px;padding:11px 24px;font-size:17px;font-weight:600;cursor:pointer;background:linear-gradient(#4e8be8,#2d5fc0);color:#fff;box-shadow:0 3px 0 #1b3d85;min-height:44px}
+.b:hover{filter:brightness(1.1)}.b:active{transform:translateY(2px)}.b:disabled{filter:grayscale(.8);opacity:.6;cursor:default}
+.g{background:linear-gradient(#ffe07a,#f3ab2e);color:#43290a;box-shadow:0 3px 0 #a66c12}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;background:radial-gradient(ellipse at center,#0a1b4899,#0a1b4833)}
+#title h1{font-weight:700;font-size:clamp(34px,11cqw,92px);line-height:.9;color:#ffd65c;background:linear-gradient(#fff3b8 15%,#ffcf4a 55%,#e8912a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #6b3b0c) drop-shadow(0 6px 14px #0008)}
+#title h1 i{font-style:normal;font-size:.5em;-webkit-text-fill-color:#bfeaff;vertical-align:.3em}
+#stage{container-type:size}
+#title .s{font-family:Fredoka;font-size:clamp(14px,3cqw,24px);margin-top:10px;text-shadow:0 2px 6px #000a}
+#title p{max-width:520px;font-size:clamp(12px,1.9cqw,16px);font-weight:700;margin-top:14px;text-shadow:0 1px 5px #000c}
+.small #title p{display:none}.small #title .row{margin-top:10px;gap:7px}.small #title .b{padding:7px 16px;font-size:15px}
+.op{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:9px;padding:10px 14px;border-radius:15px;border:1.5px solid #a9ccff44;background:#ffffff12;cursor:pointer;font-family:Nunito;font-weight:700;font-size:16px;line-height:1.35}
+.op b{flex:none;width:30px;height:30px;border-radius:50%;background:#3769c9;display:grid;place-items:center;font-family:Fredoka}
+.op:hover:not(:disabled){background:#ffffff24}
+.op.ok{background:#1d8a57;border-color:#7cf0b2}.op.no{background:#a33247;border-color:#ff9aab}
+.qq{font-size:clamp(17px,2.8vmin,21px)!important;font-weight:800}
+.tip{background:#ffffff14;border-left:4px solid #9fdcff;border-radius:10px;padding:9px 13px}
+.res{border-radius:14px;padding:11px 15px;background:#0007;margin-top:12px}
+.res strong{font-family:Fredoka;font-size:19px}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch{border:2px solid #a9ccff3a;border-radius:14px;background:#ffffff10;padding:8px 10px;text-align:left;cursor:pointer;font-size:15px;font-weight:600;min-height:40px}
+.ch small{display:block;font-family:Nunito;font-weight:600;font-size:12.5px;color:#c8dcfa;line-height:1.25}
+.on{border-color:#ffd65c!important;background:#ffd65c2e}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff3a;cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px #ffd65c}
+.fl{display:flex;gap:8px;flex-wrap:wrap}
+.cr{display:grid;grid-template-columns:190px 1fr;gap:20px}
+.cr canvas{width:100%;border-radius:18px;background:radial-gradient(#5a9bd8,#234383)}
+#nm{width:100%;padding:10px 14px;border-radius:12px;border:1.5px solid #a9ccff66;background:#0006;font-size:17px;user-select:text;-webkit-user-select:text}
+.st{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:12.5px;font-weight:700}
+.st i{display:block;width:26px;height:30px;margin:0 auto 4px;clip-path:polygon(50% 0,100% 30%,80% 100%,20% 100%,0 30%)}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ac div{background:#ffffff12;border-radius:11px;padding:7px 11px;font-size:13.5px;opacity:.5}.ac .y{opacity:1;background:#ffd65c2b}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);opacity:0;transition:.4s;background:linear-gradient(#ffe99a,#f6bb45);color:#432a08;border-radius:18px;padding:10px 22px;z-index:9;text-align:center;font-weight:700;pointer-events:none}
+#toast.y{transform:translate(-50%,0);opacity:1}
+.cert{background:radial-gradient(#fff8df,#f0d9a2);color:#4b310f;border:6px double #b0842f;border-radius:10px;padding:20px;text-align:center;margin-top:14px}
+.cert h3{color:#8a5a12;font-size:23px;margin:0;font-weight:600}.cert .n{font:700 clamp(25px,5vmin,36px) Fredoka;color:#244a91;margin:4px;overflow-wrap:anywhere}
+#touch{display:none}
+.touch #touch{display:block}
+#joy{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:#8fbaff26;border:2px solid #bcd7ff55;touch-action:none;z-index:2}
+#knob{position:absolute;left:39px;top:39px;width:54px;height:54px;border-radius:50%;background:#d3e6ffaa;pointer-events:none}
+.tb{position:fixed;border-radius:50%;border:2px solid #fff6;font-size:15px;font-weight:600;touch-action:none;z-index:2}
+#bS{right:max(14px,env(safe-area-inset-right));bottom:70px;width:82px;height:82px;background:#e9953fcc}
+#bF{right:calc(max(14px,env(safe-area-inset-right)) + 78px);bottom:18px;width:68px;height:68px;background:#3e83dfcc}
+@media(max-width:560px){.cr{grid-template-columns:1fr}.cr canvas{width:120px;display:block;margin:auto}.ac{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pn,#more{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <canvas id="cv" width="960" height="720" aria-label="Tela do jogo Reino dos Climas"></canvas>
+ <div id="title" hidden></div>
+ <div id="top" hidden><button id="bSom">Som: ligado</button><button id="bMenu">Menu</button></div>
+ <div id="dlg" hidden><div id="who"></div><div id="txt"></div><div id="more">▼</div></div>
+</div>
+<div id="touch" hidden><div id="joy"><div id="knob"></div></div><button id="bS" class="tb">Espada</button><button id="bF" class="tb">Falar</button></div>
+<div id="modal" hidden></div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+/* ===== BANCO DE PERGUNTAS (edite aqui) =====
+   certa = resposta correta; erradas = as 3 incorretas. A ordem e embaralhada na tela. */
+const PERGUNTAS = {
+ "aeron": {
+  "totens": [
+   {
+    "totem": "Totem da Torre dos Ventos",
+    "pergunta": "Hoje, em Vitória, amanheceu nublado e com garoa. Essa informação descreve...",
+    "certa": "O tempo atmosférico",
+    "erradas": [
+     "O clima",
+     "A estação do ano",
+     "A latitude da cidade"
+    ],
+    "explicacao": "Tempo atmosférico é o estado da atmosfera em um lugar e momento: horas ou poucos dias. Clima é o comportamento médio do tempo ao longo de muitos anos (em geral, 30 anos de observação).",
+    "dica": "A frase fala de HOJE ou de décadas?"
+   },
+   {
+    "totem": "Totem do Moinho Antigo",
+    "pergunta": "Qual destas frases descreve o CLIMA de um lugar?",
+    "certa": "O litoral capixaba costuma ter verões quentes e chuvosos e invernos mais secos",
+    "erradas": [
+     "Vai chover às 15h em Linhares",
+     "Agora faz 31 °C em Colatina",
+     "Ontem à tarde ventou forte em Vila Velha"
+    ],
+    "explicacao": "Clima fala de padrões que se repetem por muitos anos: verões quentes e chuvosos, invernos mais secos. As outras frases falam de um momento específico, ou seja, do tempo.",
+    "dica": "Procure a frase que vale para muitos anos, não para um dia."
+   },
+   {
+    "totem": "Totem da Ponte das Nuvens",
+    "pergunta": "Qual instrumento mede a PRESSÃO atmosférica?",
+    "certa": "Barômetro",
+    "erradas": [
+     "Anemômetro",
+     "Pluviômetro",
+     "Higrômetro"
+    ],
+    "explicacao": "Barômetro: pressão atmosférica (em hPa). Anemômetro: velocidade do vento. Pluviômetro: quantidade de chuva. Higrômetro: umidade do ar.",
+    "dica": "\"Baro\" vem do grego e significa peso. O ar também tem peso!"
+   }
+  ],
+  "guardiao": [
+   {
+    "pergunta": "O anemômetro, com suas conchas que giram, mede...",
+    "certa": "A velocidade do vento",
+    "erradas": [
+     "A direção do vento",
+     "A umidade do ar",
+     "A temperatura"
+    ],
+    "explicacao": "O anemômetro mede a velocidade do vento (km/h ou m/s). Quem indica a direção é a biruta ou o cata-vento.",
+    "dica": "Quanto mais rápido as conchas giram..."
+   },
+   {
+    "pergunta": "O vento se forma principalmente por causa de...",
+    "certa": "Diferenças de pressão atmosférica entre regiões",
+    "erradas": [
+     "A rotação das nuvens",
+     "O movimento das marés",
+     "A luz da Lua"
+    ],
+    "explicacao": "O ar se desloca das áreas de alta pressão para as de baixa pressão. Quanto maior a diferença, mais forte o vento.",
+    "dica": "Pense no ar saindo de um balão cheio para o lado de fora."
+   },
+   {
+    "pergunta": "Qual instrumento indica a DIREÇÃO do vento?",
+    "certa": "Biruta",
+    "erradas": [
+     "Termômetro",
+     "Barômetro",
+     "Pluviômetro"
+    ],
+    "explicacao": "A biruta, aquele cone de pano visto em aeroportos, aponta para onde o vento está indo. O cata-vento também indica a direção.",
+    "dica": "É um cone de pano que balança em aeroportos."
+   },
+   {
+    "pergunta": "Qual destes NÃO é um elemento meteorológico?",
+    "certa": "Relevo",
+    "erradas": [
+     "Temperatura",
+     "Umidade do ar",
+     "Pressão atmosférica"
+    ],
+    "explicacao": "Relevo é um FATOR climático: ele influencia o clima, mas não é medido na atmosfera. Os elementos são temperatura, umidade, pressão, ventos e precipitação.",
+    "dica": "Qual deles faz parte da superfície da Terra, e não do ar?"
+   },
+   {
+    "pergunta": "O higrômetro é usado para medir...",
+    "certa": "A umidade do ar",
+    "erradas": [
+     "A pressão atmosférica",
+     "A quantidade de chuva",
+     "A radiação do Sol"
+    ],
+    "explicacao": "\"Hygros\" quer dizer úmido. O higrômetro mede a umidade relativa do ar, em porcentagem.",
+    "dica": "\"Hidro\" e \"higro\" lembram água."
+   }
+  ]
+ },
+ "aquaria": {
+  "totens": [
+   {
+    "totem": "Totem da Cachoeira",
+    "pergunta": "Quando a água de rios e mares vira vapor por causa do calor do Sol, acontece a...",
+    "certa": "Evaporação",
+    "erradas": [
+     "Condensação",
+     "Precipitação",
+     "Infiltração"
+    ],
+    "explicacao": "Evaporação é a passagem da água líquida para vapor. O calor do Sol é o motor do ciclo da água.",
+    "dica": "A água \"vai embora\" para o ar como gás."
+   },
+   {
+    "totem": "Totem do Lago Cristalino",
+    "pergunta": "As nuvens se formam quando o vapor de água...",
+    "certa": "Esfria e se condensa em gotículas",
+    "erradas": [
+     "Esquenta e vira gás",
+     "Se mistura com fumaça e afunda",
+     "Congela dentro do solo"
+    ],
+    "explicacao": "Ao subir, o ar esfria. O vapor se condensa em gotículas (ou cristais de gelo) em volta de partículas minúsculas de poeira e sal: os núcleos de condensação. Milhões delas formam a nuvem.",
+    "dica": "Lembre do copo gelado que fica \"suado\"."
+   },
+   {
+    "totem": "Totem do Pluviômetro de Pedra",
+    "pergunta": "Um pluviômetro registrou 30 mm de chuva. Isso quer dizer que...",
+    "certa": "Caíram 30 litros de água em cada metro quadrado",
+    "erradas": [
+     "Choveu durante 30 minutos",
+     "A chuva caiu a 30 km/h",
+     "30% do céu ficou nublado"
+    ],
+    "explicacao": "1 milímetro de chuva equivale a 1 litro de água por metro quadrado. Então 30 mm = 30 litros em cada m².",
+    "dica": "1 mm de chuva = 1 litro por m²."
+   }
+  ],
+  "guardiao": [
+   {
+    "pergunta": "Qual nuvem, alta e em forma de torre, está ligada a tempestades, raios e granizo?",
+    "certa": "Cumulonimbus",
+    "erradas": [
+     "Cirrus",
+     "Stratus",
+     "Altocumulus"
+    ],
+    "explicacao": "A cumulonimbus pode passar de 10 km de altura. Dentro dela há correntes de ar fortes que formam raios, granizo e pancadas de chuva.",
+    "dica": "O nome junta \"cumulus\" (amontoado) e \"nimbus\" (chuva)."
+   },
+   {
+    "pergunta": "Chuva, granizo e neve são formas de...",
+    "certa": "Precipitação",
+    "erradas": [
+     "Evaporação",
+     "Transpiração",
+     "Condensação"
+    ],
+    "explicacao": "Precipitação é toda água que cai das nuvens até o solo, em estado líquido ou sólido.",
+    "dica": "É o que o pluviômetro mede."
+   },
+   {
+    "pergunta": "A água que as plantas liberam para a atmosfera pelas folhas se chama...",
+    "certa": "Transpiração",
+    "erradas": [
+     "Infiltração",
+     "Escoamento",
+     "Precipitação"
+    ],
+    "explicacao": "As plantas \"transpiram\" vapor de água pelas folhas. Florestas devolvem muita umidade ao ar e ajudam a formar chuva.",
+    "dica": "As plantas também \"suam\"."
+   },
+   {
+    "pergunta": "Quando a chuva cai sobre asfalto e concreto...",
+    "certa": "A infiltração diminui e a água escorre mais pela superfície",
+    "erradas": [
+     "A água infiltra mais rápido no solo",
+     "A evaporação para totalmente",
+     "A água vira granizo"
+    ],
+    "explicacao": "Superfícies impermeáveis impedem a infiltração. A água escorre e se acumula, e por isso cidades muito asfaltadas alagam com mais facilidade.",
+    "dica": "A água consegue atravessar o asfalto?"
+   },
+   {
+    "pergunta": "Nuvens finas, brancas e com aspecto de \"fios\" ou \"penas\", bem no alto do céu, são as...",
+    "certa": "Cirrus",
+    "erradas": [
+     "Cumulonimbus",
+     "Nimbostratus",
+     "Stratus"
+    ],
+    "explicacao": "Cirrus ficam muito altas e são formadas por cristais de gelo. Costumam indicar tempo bom, mas podem anunciar mudanças.",
+    "dica": "O nome vem do latim e quer dizer \"cacho de cabelo\"."
+   }
+  ]
+ },
+ "ignis": {
+  "totens": [
+   {
+    "totem": "Totem do Abrigo Branco",
+    "pergunta": "Nas estações meteorológicas, o termômetro fica dentro de uma caixa branca e ventilada. Por quê?",
+    "certa": "Para medir a temperatura do ar sem o efeito do sol direto",
+    "erradas": [
+     "Para proteger o aparelho contra ladrões",
+     "Para aquecer o termômetro",
+     "Para medir também a chuva"
+    ],
+    "explicacao": "O abrigo meteorológico é branco para refletir a radiação do Sol e tem frestas para o ar circular. Assim o termômetro mede a temperatura do AR, e não a do sol batendo nele.",
+    "dica": "O que acontece com um termômetro deixado ao sol?"
+   },
+   {
+    "totem": "Totem das Dunas",
+    "pergunta": "Num dia de 32 °C com umidade do ar muito alta, as pessoas sentem ainda mais calor porque...",
+    "certa": "O suor evapora com mais dificuldade e o corpo se resfria menos",
+    "erradas": [
+     "O termômetro está errado",
+     "O ar úmido tem mais oxigênio",
+     "A umidade aumenta a força do Sol"
+    ],
+    "explicacao": "Sensação térmica é a temperatura que o corpo percebe. Com ar muito úmido, o suor evapora devagar e o corpo perde menos calor. O vento faz o contrário: aumenta a sensação de frio.",
+    "dica": "Como o suor ajuda o corpo a esfriar?"
+   },
+   {
+    "totem": "Totem da Cidade de Brasa",
+    "pergunta": "Por que o centro das grandes cidades costuma ser mais quente do que as áreas rurais em volta?",
+    "certa": "Asfalto e concreto acumulam calor e há pouca vegetação",
+    "erradas": [
+     "Porque fica mais perto do Sol",
+     "Por causa das nuvens que ficam paradas ali",
+     "Porque chove mais nas cidades"
+    ],
+    "explicacao": "É a ilha de calor urbana: asfalto, telhados e concreto absorvem calor durante o dia e o liberam à noite. Com pouca vegetação e pouca água evaporando, a cidade esquenta mais.",
+    "dica": "Compare uma praça arborizada com um estacionamento ao meio-dia."
+   }
+  ],
+  "guardiao": [
+   {
+    "pergunta": "Uma onda de calor é...",
+    "certa": "Um período de vários dias com temperaturas bem acima do normal da região",
+    "erradas": [
+     "Um único dia quente de verão",
+     "Uma corrente marítima quente",
+     "Um vento quente que sopra todos os dias do ano"
+    ],
+    "explicacao": "Onda de calor é uma sequência de dias com temperaturas muito acima da média esperada para aquele lugar e época. Exige cuidado com hidratação, idosos e crianças.",
+    "dica": "A palavra \"onda\" sugere que dura mais de um dia."
+   },
+   {
+    "pergunta": "A chegada de uma massa de ar polar ao Sudeste do Brasil costuma provocar...",
+    "certa": "Queda da temperatura",
+    "erradas": [
+     "Calor intenso",
+     "Formação de furacões",
+     "Seca imediata"
+    ],
+    "explicacao": "Massas de ar polar são frias e secas. Quando avançam pelo Brasil, fazem a temperatura cair, às vezes de forma brusca.",
+    "dica": "\"Polar\" lembra o quê?"
+   },
+   {
+    "pergunta": "Quando uma frente fria passa por uma região, é comum ocorrer...",
+    "certa": "Chuva, mudança na direção do vento e queda da temperatura",
+    "erradas": [
+     "Céu limpo e calor por várias semanas",
+     "Neve no litoral",
+     "Terremotos"
+    ],
+    "explicacao": "A frente fria é o encontro de uma massa de ar frio com uma massa de ar quente. O ar quente sobe, forma nuvens e chuva, e depois a temperatura cai.",
+    "dica": "O ar quente é empurrado para cima e..."
+   },
+   {
+    "pergunta": "Por que a umidade do ar muito baixa faz mal à saúde?",
+    "certa": "Resseca as vias respiratórias, os olhos e a pele",
+    "erradas": [
+     "Aumenta o oxigênio do ar",
+     "Provoca enchentes",
+     "Esfria demais o corpo"
+    ],
+    "explicacao": "Com o ar muito seco, nariz, garganta, olhos e pele ressecam e problemas respiratórios pioram. Valores abaixo de 30% já pedem atenção: beba água e evite esforço nas horas mais quentes.",
+    "dica": "Pense no nariz e na garganta em dias muito secos."
+   },
+   {
+    "pergunta": "Massas de ar são...",
+    "certa": "Grandes porções de ar com temperatura e umidade parecidas",
+    "erradas": [
+     "Nuvens muito pesadas",
+     "Ventos que giram em círculo",
+     "Camadas de poluição"
+    ],
+    "explicacao": "Massas de ar ganham as características da região onde se formam (quente ou fria, úmida ou seca) e as levam quando se deslocam.",
+    "dica": "Imagine um \"bloco\" gigante de ar."
+   }
+  ]
+ },
+ "tempestia": {
+  "totens": [
+   {
+    "totem": "Totem do Oceano Quente",
+    "pergunta": "O fenômeno El Niño é caracterizado por...",
+    "certa": "Aquecimento anormal das águas do Oceano Pacífico Equatorial",
+    "erradas": [
+     "Resfriamento das águas do Oceano Atlântico",
+     "Um furacão que atinge o Brasil",
+     "Uma massa de ar polar"
+    ],
+    "explicacao": "No El Niño, as águas do Pacífico Equatorial ficam mais quentes que o normal. Isso altera a circulação da atmosfera no planeta inteiro. No Brasil, costuma deixar o Sul mais chuvoso e o Norte e o Nordeste mais secos.",
+    "dica": "\"El Niño\" se refere a um oceano mais quente."
+   },
+   {
+    "totem": "Totem do Oceano Frio",
+    "pergunta": "E a La Niña é caracterizada por...",
+    "certa": "Resfriamento anormal das águas do Oceano Pacífico Equatorial",
+    "erradas": [
+     "Aquecimento das águas do Pacífico",
+     "Uma tempestade de areia",
+     "Uma chuva de granizo"
+    ],
+    "explicacao": "Na La Niña, o Pacífico Equatorial fica mais frio que o normal. Os efeitos costumam ser o oposto do El Niño: Sul do Brasil mais seco, Norte e Nordeste com mais chuva.",
+    "dica": "É a \"irmã oposta\" do El Niño."
+   },
+   {
+    "totem": "Totem da Rua Alagada",
+    "pergunta": "Água acumulada nas ruas porque o sistema de drenagem não deu conta da chuva é chamada de...",
+    "certa": "Alagamento",
+    "erradas": [
+     "Enchente",
+     "Estiagem",
+     "Erosão"
+    ],
+    "explicacao": "Alagamento: água acumulada nas ruas por drenagem insuficiente. Enchente: o rio sobe até o limite do leito. Inundação: o rio transborda e ocupa as áreas vizinhas.",
+    "dica": "Aqui o problema é a rua, não o rio."
+   }
+  ],
+  "guardiao": [
+   {
+    "pergunta": "Quais sinais podem indicar risco de deslizamento em uma encosta?",
+    "certa": "Rachaduras no solo e nas paredes, árvores e postes inclinados",
+    "erradas": [
+     "Céu azul e vento fraco",
+     "Pássaros cantando de manhã",
+     "Rio com pouca água"
+    ],
+    "explicacao": "Rachaduras, muros \"embarrigados\", árvores e postes tortos e água minando do barranco são sinais de alerta. Nesses casos, saia do local e chame a Defesa Civil (199).",
+    "dica": "O que muda no terreno quando ele começa a se mover?"
+   },
+   {
+    "pergunta": "Diante de um alerta de chuva forte da Defesa Civil, a atitude correta é...",
+    "certa": "Evitar áreas de risco, seguir as orientações e sair de casa se for indicado",
+    "erradas": [
+     "Atravessar ruas alagadas de carro",
+     "Ficar perto da encosta para observar",
+     "Ignorar o aviso"
+    ],
+    "explicacao": "Alertas existem para dar tempo de agir. Nunca atravesse água corrente: 30 cm de água em movimento podem arrastar um carro.",
+    "dica": "Qual opção protege a vida?"
+   },
+   {
+    "pergunta": "Uma chuva forte se torna um DESASTRE quando...",
+    "certa": "Causa danos a pessoas, bens ou ao ambiente além da capacidade de resposta da comunidade",
+    "erradas": [
+     "Dura mais de uma hora",
+     "Acontece durante a noite",
+     "Forma um arco-íris"
+    ],
+    "explicacao": "A chuva é um fenômeno natural. Somada à vulnerabilidade (casas em áreas de risco, falta de drenagem), vira risco. Quando o impacto supera a capacidade da comunidade de lidar com ele, é desastre.",
+    "dica": "Pense em quem é atingido."
+   },
+   {
+    "pergunta": "O raio é...",
+    "certa": "Uma descarga elétrica entre nuvens ou entre a nuvem e o solo",
+    "erradas": [
+     "Um tipo de vento muito forte",
+     "Fogo que cai do céu",
+     "A luz da Lua refletida"
+    ],
+    "explicacao": "Dentro da cumulonimbus, gelo e gotas se chocam e separam cargas elétricas. Quando a diferença fica enorme, acontece a descarga: o raio. O trovão é o som do ar aquecido se expandindo.",
+    "dica": "Tem a ver com eletricidade."
+   },
+   {
+    "pergunta": "Durante uma tempestade com raios, onde é mais seguro ficar?",
+    "certa": "Dentro de uma construção ou de um carro fechado",
+    "erradas": [
+     "Embaixo de uma árvore isolada",
+     "No meio de um campo aberto",
+     "Dentro da piscina"
+    ],
+    "explicacao": "Construções e carros fechados protegem. Árvores isoladas, campos abertos e água são os lugares mais perigosos.",
+    "dica": "Fuja de pontos altos e isolados."
+   },
+   {
+    "pergunta": "Uma seca prolongada pode causar...",
+    "certa": "Falta de água para consumo, perdas na agricultura e mais risco de incêndios",
+    "erradas": [
+     "Mais enchentes nas cidades",
+     "Aumento do volume dos rios",
+     "Chuva de granizo"
+    ],
+    "explicacao": "Na seca, rios e reservatórios baixam, lavouras e animais sofrem, e a vegetação seca pega fogo com facilidade.",
+    "dica": "O que falta numa seca?"
+   }
+  ]
+ },
+ "verdantis": {
+  "totens": [
+   {
+    "totem": "Vila dos Cafezais",
+    "pergunta": "No Norte do Espírito Santo, região de São Gabriel da Palha, predomina o café conilon. Entre 2014 e 2016, uma das piores estiagens da história do estado atingiu a região. Qual impacto era esperado nas lavouras?",
+    "certa": "Queda na produção, por falta de água para as plantas",
+    "erradas": [
+     "Aumento da produção, porque café gosta de seca",
+     "Nenhum impacto, porque café não precisa de água",
+     "Troca automática do conilon por café arábica"
+    ],
+    "explicacao": "A crise hídrica secou rios e reservatórios e causou grandes perdas na safra de conilon. Irrigação eficiente, cobertura do solo e reservação de água da chuva ajudam o agricultor a se adaptar.",
+    "dica": "Planta sem água consegue produzir bem?"
+   },
+   {
+    "totem": "Montanhas de Neblina",
+    "pergunta": "Santa Teresa e outros municípios da região Serrana costumam ser mais frios que Vitória, no litoral. O principal motivo é...",
+    "certa": "A altitude: quanto mais alto, menor a temperatura",
+    "erradas": [
+     "A distância do Sol",
+     "A quantidade de café plantado",
+     "O fuso horário diferente"
+    ],
+    "explicacao": "Em média, a temperatura do ar cai cerca de 0,6 °C a cada 100 m de altitude. Por isso a região Serrana é mais fresca e favorável ao café arábica.",
+    "dica": "Pense no Pico da Bandeira, lá no alto."
+   },
+   {
+    "totem": "Vale dos Rios",
+    "pergunta": "Em dezembro de 2013, chuvas muito intensas fizeram rios capixabas transbordarem e atingiram cidades como Colatina e Linhares, às margens do Rio Doce. Que medida ajuda a reduzir os danos das inundações?",
+    "certa": "Preservar a mata ciliar e evitar construções nas áreas que o rio ocupa nas cheias",
+    "erradas": [
+     "Construir casas na beira do rio",
+     "Jogar lixo nos bueiros",
+     "Retirar a vegetação das margens"
+    ],
+    "explicacao": "A mata ciliar protege as margens, segura o solo e diminui o assoreamento. Não ocupar a várzea (área que o rio inunda nas cheias) evita que pessoas fiquem no caminho da água.",
+    "dica": "O rio precisa de espaço e de proteção nas margens."
+   }
+  ],
+  "guardiao": [
+   {
+    "pergunta": "Em março de 2024, chuvas extremas causaram uma tragédia no sul do Espírito Santo, com destaque para Mimoso do Sul. Qual órgão emite alertas e coordena a resposta a desastres?",
+    "certa": "Defesa Civil",
+    "erradas": [
+     "Receita Federal",
+     "Detran",
+     "Correios"
+    ],
+    "explicacao": "A Defesa Civil monitora riscos, emite alertas, orienta evacuações e coordena o socorro. Em emergências, ligue 199.",
+    "dica": "O telefone dela é 199."
+   },
+   {
+    "pergunta": "O INCAPER, no Espírito Santo, ajuda na meteorologia porque...",
+    "certa": "Monitora o tempo e o clima e produz previsões e boletins para a agricultura e a população",
+    "erradas": [
+     "Fabrica guarda-chuvas",
+     "Controla o trânsito nas rodovias",
+     "Administra os portos"
+    ],
+    "explicacao": "O INCAPER mantém estações meteorológicas e divulga previsões e boletins climáticos que ajudam o agricultor a planejar plantio, colheita e irrigação.",
+    "dica": "É um instituto ligado à agricultura."
+   },
+   {
+    "pergunta": "Como receber alertas de risco da Defesa Civil no celular?",
+    "certa": "Enviando o CEP por SMS para o número 40199",
+    "erradas": [
+     "Ligando para 190",
+     "Mandando um e-mail para o prefeito",
+     "Não existe essa opção"
+    ],
+    "explicacao": "Basta mandar o CEP da sua casa por SMS para 40199 e o celular passa a receber alertas gratuitos daquela região.",
+    "dica": "É um número de 5 dígitos que começa com 40."
+   },
+   {
+    "pergunta": "O desmatamento de encostas e margens de rios pode...",
+    "certa": "Aumentar a erosão, os deslizamentos e o assoreamento dos rios",
+    "erradas": [
+     "Diminuir as enchentes",
+     "Aumentar a infiltração da água",
+     "Acabar com as secas"
+    ],
+    "explicacao": "Sem as raízes, o solo fica solto. A chuva arrasta a terra para os rios (assoreamento), as encostas ficam instáveis e as enchentes pioram.",
+    "dica": "O que segura o solo no lugar?"
+   },
+   {
+    "pergunta": "O aquecimento global, intensificado pelas atividades humanas, está associado a...",
+    "certa": "Eventos extremos mais frequentes, como ondas de calor e chuvas intensas",
+    "erradas": [
+     "Fim de todas as chuvas do planeta",
+     "Resfriamento da Terra",
+     "Desaparecimento dos ventos"
+    ],
+    "explicacao": "Mais gases de efeito estufa retêm mais calor. Uma atmosfera mais quente guarda mais vapor de água, o que favorece chuvas extremas, e também aumenta as ondas de calor.",
+    "dica": "Atmosfera mais quente = mais energia nos eventos."
+   },
+   {
+    "pergunta": "Para enfrentar períodos de estiagem, uma boa estratégia para o agricultor capixaba é...",
+    "certa": "Usar irrigação eficiente, manter o solo coberto e guardar água da chuva",
+    "erradas": [
+     "Desmatar as nascentes",
+     "Queimar a palhada da lavoura",
+     "Plantar sem nenhum planejamento"
+    ],
+    "explicacao": "Gotejamento, cobertura morta (palhada), barraginhas e caixas de captação ajudam a guardar água no solo e a atravessar a seca.",
+    "dica": "Como guardar e economizar água?"
+   }
+  ]
+ },
+ "malgron": {
+  "guardiao": [
+   {
+    "pergunta": "Afinal, qual é a diferença entre tempo e clima?",
+    "certa": "Tempo é o estado da atmosfera agora; clima é o padrão de muitos anos",
+    "erradas": [
+     "São a mesma coisa",
+     "O clima muda a cada hora e o tempo a cada século",
+     "Tempo só existe no verão"
+    ],
+    "explicacao": "Tempo: condição momentânea (hoje está chovendo). Clima: média de longos períodos (o verão capixaba costuma ser chuvoso).",
+    "dica": "Agora versus décadas."
+   },
+   {
+    "pergunta": "A previsão para Vitória diz: \"Máxima 33 °C, mínima 24 °C, 80% de chance de pancadas à tarde\". Qual é o melhor plano?",
+    "certa": "Levar guarda-chuva e se hidratar bem",
+    "erradas": [
+     "Sair com casaco pesado",
+     "Esperar neve no fim do dia",
+     "Ir à praia à tarde sem se preocupar com raios"
+    ],
+    "explicacao": "Calor forte pede hidratação. 80% de chance de pancadas à tarde quer dizer chuva muito provável e possíveis raios: nada de praia nessa hora!",
+    "dica": "Quente e com grande chance de chuva..."
+   },
+   {
+    "pergunta": "Durante o El Niño, o Sul do Brasil costuma ter...",
+    "certa": "Mais chuva",
+    "erradas": [
+     "Neve todos os dias",
+     "Seca total",
+     "Furacões"
+    ],
+    "explicacao": "O El Niño costuma aumentar as chuvas no Sul e reduzir no Norte e no Nordeste. Na La Niña, o padrão tende a se inverter.",
+    "dica": "O oposto do Nordeste."
+   },
+   {
+    "pergunta": "Qual combinação aumenta MAIS o risco de deslizamento?",
+    "certa": "Chuva intensa, encosta desmatada e moradias em áreas de risco",
+    "erradas": [
+     "Céu limpo e vegetação preservada",
+     "Vento fraco em terreno plano",
+     "Frio e neblina"
+    ],
+    "explicacao": "Risco = ameaça (chuva forte) somada à vulnerabilidade (solo exposto, ocupação irregular). Quanto mais fatores juntos, maior o perigo.",
+    "dica": "Junte ameaça e vulnerabilidade."
+   },
+   {
+    "pergunta": "O que o pluviômetro mede?",
+    "certa": "A quantidade de chuva",
+    "erradas": [
+     "A pressão do ar",
+     "A velocidade do vento",
+     "A temperatura"
+    ],
+    "explicacao": "O pluviômetro mede a chuva em milímetros: 1 mm é 1 litro por metro quadrado.",
+    "dica": "\"Pluvia\" é chuva em latim."
+   },
+   {
+    "pergunta": "Por que reflorestar a mata ciliar ajuda os rios e as cidades?",
+    "certa": "Protege as margens, favorece a infiltração e reduz o assoreamento",
+    "erradas": [
+     "Aumenta a erosão",
+     "Esquenta a água do rio",
+     "Diminui as chuvas"
+    ],
+    "explicacao": "A vegetação das margens funciona como um \"cílio\" que protege o rio: segura o solo, filtra sedimentos e ajuda a água a infiltrar.",
+    "dica": "Ela funciona como os cílios protegem os olhos."
+   }
+  ]
+ }
+};
+
+const CURIOSIDADES = [
+ "Sabia que o Pico da Bandeira, na divisa do Espírito Santo com Minas Gerais, tem quase 2.892 metros? Lá em cima pode até gear no inverno!",
+ "O Espírito Santo é o maior produtor de café conilon do Brasil. E o café depende muito do tempo e do clima!",
+ "O nome El Niño (\"o menino\", em espanhol) veio de pescadores do Peru, que notavam o mar mais quente perto do Natal.",
+ "Durante o dia, a brisa marítima sopra do mar para a terra e refresca cidades do litoral, como Vitória.",
+ "Para descrever o clima de um lugar, os cientistas usam a média de 30 anos de observações. Isso se chama normal climatológica.",
+ "O ar dentro de um raio pode chegar a cerca de 30.000 °C, mais quente que a superfície do Sol!",
+ "Satélites meteorológicos fotografam as nuvens lá do espaço e ajudam a prever o tempo.",
+ "Barômetro caindo rápido costuma indicar mudança no tempo: muitas vezes, chuva chegando."
+];
+
+/* ===== AJUSTES DE DIFICULDADE (edite aqui) ===== */
+const CFG = { vidaGuardiao:6, vidaMalgron:10, escudoAberto:8, escudoAbertoMalgron:7, recargaCristal:2.5, inimigosPorIlha:11,
+  precoDica:5, precoPocao:15, precoCoracao:50, velocidade:78 };
+
+/* ===== ILHAS, PERSONAGENS E FALAS ===== */
+const ILHAS = [
+{id:'aeron',nome:'Aeron',sub:'O Reino dos Ventos',pedra:'Pedra dos Ventos',cor:'#8ff0c4',
+ tema:{g:'#8fd160',ceu:['#58b4ee','#d9f3ff'],nuvem:'#ffffff',rocha:'#b09a80',arv:'#58ab49',clima:'vento'},musica:'ilha',
+ jx:22,tot:[[5,14],[39,20],[29,11]],ilhotas:[[5,15],[39,21]],inimigos:['sylph'],
+ npc:{nome:'Sentinela Aerin',cor:'#9df0cd',o:{skin:'#e8b48c',cloth:'#4aa88c',hair:'#7b4a2a',hs:2,hat:'band',band:'#e8f7d0'}},
+ falas:["Aventureiro, que bom que você chegou! Ventos furiosos derrubaram nossas pontes e o Guardião Ventus perdeu o controle.","Missão 01: O Segredo dos Ventos. Ative os três Totens do Saber desta ilha e o Portão do Guardião vai se abrir.","Cuidado com os Sylphs, espíritos do vento que Malgron espalhou por aí. Um golpe de espada os acalma."],
+ depois:"Os ventos voltaram a soprar em harmonia. A Ordem agradece, guardião!",
+ chefe:'Ventus',chefeT:'Ventus, o Grifo',ameaca:"GRRAAH! Os ventos agora obedecem a Malgron! Ninguém atravessa os céus de Aeron!",
+ puro:"A névoa sombria se foi... Eu sou Ventus. Malgron usou minha força para bagunçar a pressão do ar. Leve a Pedra dos Ventos, jovem guardião."},
+{id:'aquaria',nome:'Aquaria',sub:'O Reino das Águas',pedra:'Pedra das Águas',cor:'#63c8ff',
+ tema:{g:'#5fc398',ceu:['#3f9fc4','#c5eef0'],nuvem:'#e6f5fa',rocha:'#8d9a9c',arv:'#2f9a78',clima:'garoa'},musica:'ilha',
+ jx:19,tot:[[39,13],[14,21],[26,10]],ilhotas:[[39,14]],lagos:9,inimigos:['aquon'],
+ npc:{nome:'Pescadora Iara',cor:'#8ad8ff',o:{skin:'#a86b45',cloth:'#2f7fc0',hair:'#20191c',hs:1,hat:'explorer'}},
+ falas:["Os lagos de Aquaria ora transbordam, ora secam de uma hora para outra. O ciclo da água ficou desregulado!","Missão 02: O Caminho da Gota. Os totens guardam os segredos da evaporação, da condensação e da chuva.","Os Aquons, espíritos da água, estão agitados. Eles pulam em cima de quem chega perto!"],
+ depois:"Os rios voltaram ao normal. A água evapora, condensa e cai de novo, como deve ser!",
+ chefe:'Nymara',chefeT:'Nymara, a Serpente',ameaca:"Sssss... Eu decido quando chove e quando seca. A água é minha!",
+ puro:"Sssim... agora enxergo com clareza. A água precisa circular: evaporar, condensar e cair. Leve a Pedra das Águas."},
+{id:'ignis',nome:'Ignis',sub:'O Reino do Calor',pedra:'Pedra das Temperaturas',cor:'#ff9248',
+ tema:{g:'#eab468',ceu:['#e0654a','#ffd58c'],nuvem:'#ffe0b8',rocha:'#a85f48',arv:'#6a9c4a',clima:'brasas'},musica:'ilha',
+ jx:25,tot:[[5,19],[38,11],[15,11]],ilhotas:[[5,20],[38,12]],lava:8,inimigos:['ignix'],
+ npc:{nome:'Ferreira Brasa',cor:'#ffb27a',o:{skin:'#8a5636',cloth:'#b8452f',hair:'#d9622b',hs:3,hat:'goggles'}},
+ falas:["Ufa, que calor! Desde que Malgron chegou, Ignis enfrenta uma onda de calor atrás da outra.","Missão 03: O Termômetro Perdido. Resolva os totens e descubra como a temperatura funciona.","E não pise na lava! Os Ignix também cospem bolas de fogo. Ataque quando eles pararem."],
+ depois:"O calor voltou ao normal. Agora dá até para trabalhar na forja sem derreter!",
+ chefe:'Solária',chefeT:'Solária, a Fênix',ameaca:"Queimem, queimem! O sol de Malgron nunca vai se pôr sobre Ignis!",
+ puro:"Minhas chamas voltam a aquecer, e não a queimar. Leve a Pedra das Temperaturas e lembre-se: calor demais também é um risco."},
+{id:'tempestia',nome:'Tempestia',sub:'O Reino das Tormentas',pedra:'Pedra das Tempestades',cor:'#c7a2ff',
+ tema:{g:'#70917c',ceu:['#2c3550','#73869c'],nuvem:'#77859c',rocha:'#697080',arv:'#315f52',clima:'tempestade'},musica:'tensa',
+ jx:22,tot:[[39,16],[5,11],[14,22]],ilhotas:[[39,17],[5,12]],lagos:3,inimigos:['voltrix'],
+ npc:{nome:'Capitã Nívea',cor:'#d7c4ff',o:{skin:'#f3cfae',cloth:'#e0a52c',hair:'#e9edf7',hs:0,hat:'band',band:'#5b4ca8'}},
+ falas:["Atenção! Tempestia está em alerta máximo: chuva intensa, raios e encostas instáveis.","Missão 04: Alerta Vermelho. Os totens explicam o El Niño, a La Niña e como proteger a população.","Os Voltrix avançam rápidos como raios. Desvie quando eles tremerem e contra-ataque!"],
+ depois:"O alerta foi suspenso. Prevenção e informação salvam vidas!",
+ chefe:'Tormentus',chefeT:'Tormentus, o Dragão',ameaca:"RRROOAR! Meus raios vão rachar cada encosta desta ilha!",
+ puro:"Tempestades fazem parte da natureza. O desastre acontece quando falta prevenção. Leve a Pedra das Tempestades."},
+{id:'verdantis',nome:'Verdantis',sub:'Terras Capixabas',pedra:'Pedra do Equilíbrio Climático',cor:'#b4e84e',
+ tema:{g:'#5fb548',ceu:['#58b7d8','#f3f3c9'],nuvem:'#fffdf0',rocha:'#a08a6c',arv:'#3b8f3c',clima:'folhas'},musica:'ilha',
+ jx:20,tot:[[13,20],[29,11],[39,21]],ilhotas:[[39,22]],lagos:3,inimigos:['lodo','lodo','sylph'],
+ npc:{nome:'Seu Joaquim',cor:'#d4ee90',o:{skin:'#c98d62',cloth:'#7a9c4a',hair:'#d9d5cc',hs:0,hat:'explorer',beard:'#e6e2d8'}},
+ falas:["Seja bem-vindo às Terras Capixabas, a região de Verdantis inspirada no Espírito Santo!","Aqui tem cafezal, montanha com neblina e rio que às vezes transborda. Os acontecimentos citados nos totens aconteceram de verdade no ES.","Missão 05: Guardiões do Equilíbrio. Visite a Vila dos Cafezais, as Montanhas de Neblina e o Vale dos Rios.","E cuidado com os Lodos: criaturas da erosão que aparecem onde a terra fica sem proteção."],
+ depois:"O cafezal floresceu de novo! Chuva na medida certa é tudo que o agricultor pede.",
+ placa:"Terras Capixabas. Uma região de Verdantis inspirada nas paisagens do Espírito Santo: cafezais, serras com neblina e o vale do Rio Doce.",
+ chefe:'Floran',chefeT:'Floran, o Cervo',ameaca:"A floresta não confia mais nos humanos! Malgron me mostrou o que vocês fizeram com ela!",
+ puro:"Florestas protegem rios, solo e plantações. Cuide delas. A Pedra do Equilíbrio Climático é sua."}];
+const IL = Object.fromEntries(ILHAS.map((i,n)=>(i.n=n,[i.id,i])));
+const TEMA_ACAD={g:'#a3cb58',ceu:['#35b3cc','#ffe9b8'],nuvem:'#fff4da',rocha:'#c9b08c',arv:'#8fb843',clima:''};
+const TEMA_MAL={g:'#5a4a78',ceu:['#170b2e','#50296d'],nuvem:'#4b3168',rocha:'#3d3154',arv:'#444444',clima:'sombra'};
+const INTRO=[["Aetheria","Há milhares de anos existia AETHERIA, um reino de ilhas flutuantes suspensas entre as nuvens. Os ventos guiavam barcos pelos céus e as chuvas alimentavam florestas encantadas."],
+["As Pedras Elementais","O equilíbrio do reino era protegido por cinco Pedras Elementais: dos Ventos, das Águas, das Temperaturas, das Tempestades e do Equilíbrio Climático. A Ordem dos Guardiões do Clima cuidava delas."],
+["A sombra de Malgron","Mas o feiticeiro Malgron rompeu o selo das pedras e corrompeu os Guardiões de cada ilha. Chuvas sem fim, secas devastadoras e tempestades mágicas começaram a castigar Aetheria."],
+["A profecia","Uma antiga profecia anunciou que surgiria um novo guardião, capaz de vencer o caos com CONHECIMENTO. A Academia de Aetheria está à espera dessa pessoa. E essa pessoa é você!"]];
+const CLASSES={guerreiro:['Guerreiro(a)','Espada com dano dobrado e 1 coração extra'],mago:['Mago(a)','Lança orbes de vento mágico à distância'],explorador:['Explorador(a)','Corre 28% mais rápido e encontra mais cristais'],cientista:['Cientista','Dicas do Nimbus de graça nos desafios']};
+const ROUPAS=['#3f7de0','#d8434e','#35a56b','#8a56c9','#e8923a','#26a3b5','#d75a9b'],CABELOS=['#2b1d1a','#6b3f22','#b5712f','#f0c64f','#c8452d','#e8e6ee','#5a6fd6'],PELES=['#ffdfc4','#f0c09a','#d29a6c','#a36a43','#6e432b'],ESTILOS=['Curto','Longo','Trança','Cacheado'];
+const CONQ={aprendiz:['Aprendiz','Venceu o primeiro Totem do Saber'],explorador:['Explorador','Recuperou duas Pedras Elementais'],investigador:['Investigador','Acertou 15 desafios científicos'],guardiao:['Guardião','Derrotou Malgron e salvou Aetheria']};
+
+/* ===== SOM (Web Audio) ===== */
+const $=i=>document.getElementById(i);
+const nt=n=>{const m=/([A-G])([#b]?)(\d)/.exec(n);return 440*2**(({C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2}[m[1]]+(m[2]==='#'?1:m[2]?-1:0)+(m[3]-4)*12)/12)};
+const mel=s=>s.split(' ').map(x=>x==='-'?0:x);
+const MUS={calma:{bpm:84,l:mel('E5 - G5 - C6 - B5 G5 A5 - E5 - C5 - D5 E5 F5 - A5 - G5 - F5 E5 D5 - - - B4 - D5 - E5 - C5 - G4 - C5 - A4 - C5 - E5 - D5 C5 A4 - F5 - E5 - D5 - G5 - - - - - - -'),c:[['C4','E4','G4'],['A3','C4','E4'],['F3','A3','C4'],['G3','B3','D4']]},
+ ilha:{bpm:118,d:1,l:mel('D5 - G5 A5 B5 - A5 G5 A5 - F#5 - D5 - E5 F#5 G5 - E5 - B4 - E5 G5 C5 E5 G5 - A5 G5 E5 D5 B4 - D5 - G5 - B5 - A5 - - D5 F#5 - A5 - G5 - F#5 E5 D5 - B4 - C5 - D5 - E5 - F#5 -'),c:[['G3','B3','D4'],['D4','F#4','A4'],['E4','G4','B4'],['C4','E4','G4']]},
+ tensa:{bpm:108,d:1,l:mel('A4 - C5 - B4 - G#4 - A4 - E5 - D#5 - E5 - F5 - E5 D5 C5 - B4 - G#4 - B4 - E5 - - - A4 - - C5 E5 - A5 - G5 - F5 - E5 - D5 - C5 - D5 - F5 - E5 - D5 - B4 - G#4 - - -'),c:[['A3','C4','E4'],['A3','C4','E4'],['D4','F4','A4'],['E4','G#4','B4']]},
+ chefe:{bpm:156,d:1,b:2,w:'square',bw:'sawtooth',l:mel('E4 - E4 G4 E4 - Bb4 A4 G4 - E4 - D4 E4 G4 - C5 - B4 - G4 - A4 B4 B4 - D#4 - F#4 - B4 - E5 - D5 B4 G4 - B4 - A4 - G4 - E4 - G4 A4 C5 - E5 - D5 C5 B4 A4 B4 - - F#4 D#4 - - -'),c:[['E3','G3','B3'],['E3','G3','B3'],['C4','E4','G4'],['B3','D#4','F#4']]},
+ final:{bpm:120,d:1,l:mel('C5 C5 G5 - E5 - C6 - A5 - F5 A5 C6 - A5 - B5 - G5 - D5 G5 B5 - C6 - - G5 E5 G5 C6 - E6 - D6 C6 G5 - E5 - F5 - A5 - C6 - F5 - D5 - G5 - B5 - D6 - C6 - - - - - - -'),c:[['C4','E4','G4'],['F3','A3','C4'],['G3','B3','D4'],['C4','E4','G4']]}};
+const Som={on:true,ctx:null,song:null,step:0,next:0,
+ init(){if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume();return}
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  const c=this.ctx=new A();this.out=c.createGain();this.out.gain.value=this.on?.5:0;this.out.connect(c.destination);
+  this.mus=c.createGain();this.mus.gain.value=.3;this.mus.connect(this.out);
+  const b=this.nb=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  this.next=c.currentTime+.1;setInterval(()=>this.tick(),60)},
+ toggle(){this.on=!this.on;if(this.out)this.out.gain.value=this.on?.5:0;$('bSom').textContent='Som: '+(this.on?'ligado':'desligado')},
+ t(f,d,type='triangle',v=.2,to=0,at=0,dest){const c=this.ctx;if(!c||!this.on||c.state!=='running')return;
+  const s=dest?at:c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);
+  g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(dest||this.out);o.start(s);o.stop(s+d+.02)},
+ n(d,f,v=.2,to=0,type='bandpass'){const c=this.ctx;if(!c||!this.on||c.state!=='running')return;
+  const s=c.currentTime,o=c.createBufferSource(),g=c.createGain(),q=c.createBiquadFilter();o.buffer=this.nb;o.loop=true;q.type=type;q.frequency.setValueAtTime(f,s);if(to)q.frequency.exponentialRampToValueAtTime(to,s+d);
+  g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(q).connect(g).connect(this.out);o.start(s);o.stop(s+d)},
+ seq(a,dt,type,v){a.forEach((f,i)=>f&&this.t(f,dt*1.6,type,v,0,i*dt))},
+ fx(k){const s=this,F={espada(){s.n(.16,1200,.3,4200)},orbe(){s.t(500,.22,'sine',.2,1100)},corta(){s.n(.14,3000,.3,900)},acerto(){s.t(220,.12,'square',.13,90);s.n(.08,1500,.2)},faisca(){s.t(1500,.08,'square',.06,900);s.t(2100,.1,'triangle',.09)},
+  dano(){s.t(300,.25,'sawtooth',.16,80)},cristal(){s.seq([988,1319],.07,'triangle',.16)},coracao(){s.seq([523,659,784],.07,'sine',.22)},certo(){s.seq([523,659,784,1047],.1,'triangle',.22)},errado(){s.t(196,.3,'sawtooth',.13,150);s.t(130,.5,'triangle',.25,90,.18)},
+  fala(){s.t(420+Math.random()*130,.045,'triangle',.07)},portal(){s.t(260,.8,'sine',.2,1100);s.n(.8,500,.1,3000)},quebra(){s.n(.5,4500,.35,600);s.seq([1400,1100,1700,900],.05,'triangle',.14)},raio(){s.n(.9,260,.7,60,'lowpass');s.n(.14,3500,.25,900)},trovao(){s.n(1.6,150,.45,40,'lowpass')},
+  vitoria(){s.seq([523,523,523,659,784,659,784,1047],.13,'triangle',.25);s.seq([262,0,262,330,392,0,392,523],.13,'square',.07)},conquista(){s.seq([784,988,1175,1568],.08,'sine',.22)},clique(){s.t(660,.06,'triangle',.1)},porta(){s.n(.5,200,.4,90,'lowpass')},derrota(){s.t(500,.22,'triangle',.18,120);s.n(.2,1800,.15,400)}};F[k]&&F[k]()},
+ play(n){if(this.song!==n){this.song=n;this.step=0;if(this.ctx)this.next=Math.max(this.next,this.ctx.currentTime+.08)}},
+ tick(){const c=this.ctx,m=MUS[this.song];if(!m||c.state!=='running')return;if(document.hidden){this.next=c.currentTime+.1;return}if(this.next<c.currentTime)this.next=c.currentTime+.05;
+  while(this.next<c.currentTime+.2){const q=60/m.bpm/2,i=this.step%m.l.length,ch=m.c[(i>>3)%m.c.length],k=i%8,b=m.b||4;
+   if(m.l[i])this.t(nt(m.l[i]),q*1.7,m.w||'triangle',m.w?.14:.26,0,this.next,this.mus);
+   if(k%b===0)this.t(nt(ch[0])/2,q*b*.9,m.bw||'triangle',m.bw?.18:.34,0,this.next,this.mus);
+   this.t(nt(ch[[0,1,2,1][k%4]]),q*.9,'sine',.12,0,this.next,this.mus);
+   if(m.d&&k%2===0)this.t(k%4?220:110,.07,'square',.09,50,this.next,this.mus);
+   this.step++;this.next+=q}}};
+
+/* ===== DESENHO: utilidades ===== */
+const TAU=Math.PI*2,S=3,VW=320,VH=240,TS=16;
+const cv=$('cv'),cx=cv.getContext('2d');let T=0;
+const cl=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],sn=Math.sin,cs=Math.cos,hyp=Math.hypot;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shCache={};
+function sh(h,a){const k=h+a;if(shCache[k])return shCache[k];const n=parseInt(h.slice(1,7),16);return shCache[k]='#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(a>0?v+(255-v)*a:v*(1+a)).toString(16).padStart(2,'0')).join('')}
+function el(c,x,y,a,b,f){c.beginPath();c.ellipse(x,y,a,b===undefined?a:b,0,0,TAU);c.fillStyle=f;c.fill()}
+function rp(c,x,y,w,h,a,b,d,e){c.moveTo(x+a,y);c.lineTo(x+w-b,y);c.quadraticCurveTo(x+w,y,x+w,y+b);c.lineTo(x+w,y+h-d);c.quadraticCurveTo(x+w,y+h,x+w-d,y+h);c.lineTo(x+e,y+h);c.quadraticCurveTo(x,y+h,x,y+h-e);c.lineTo(x,y+a);c.quadraticCurveTo(x,y,x+a,y);c.closePath()}
+function rr(c,x,y,w,h,r,f,s,lw){r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();rp(c,x,y,w,h,r,r,r,r);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=lw||1;c.stroke()}}
+function pg(c,p,f,s,lw){c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=lw||1;c.stroke()}}
+function ln(c,p,s,w=1){c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.strokeStyle=s;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.stroke()}
+function qd(c,p,f,s,w){c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i+3<p.length;i+=4)c.quadraticCurveTo(p[i],p[i+1],p[i+2],p[i+3]);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w||1;c.lineCap='round';c.stroke()}}
+const lg=(c,x,y,X,Y,...k)=>{const g=c.createLinearGradient(x,y,X,Y);k.forEach((q,i)=>g.addColorStop(i/(k.length-1),q));return g};
+const ball=(c,x,y,r,f,R)=>{const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r*1.1);g.addColorStop(0,sh(f,.45));g.addColorStop(.55,f);g.addColorStop(1,sh(f,-.25));el(c,x,y,r,R||r,g)};
+const mir=(c,f)=>{f();c.save();c.scale(-1,1);f();c.restore()};
+const spr={};
+function SP(k,w,h,ox,oy,f){let s=spr[k];if(!s){const c=document.createElement('canvas');c.width=w*S;c.height=h*S;const g=c.getContext('2d');g.scale(S,S);g.translate(ox,oy);f(g);s=spr[k]={c,w,h,ox,oy}}return s}
+const dS=(c,s,x,y)=>c.drawImage(s.c,x-s.ox,y-s.oy,s.w,s.h);
+function glow(c,x,y,r,col,a=1){const s=SP('gl'+col,32,32,16,16,g=>{const q=g.createRadialGradient(0,0,0,0,0,16);q.addColorStop(0,col);q.addColorStop(.4,col+'77');q.addColorStop(1,col+'00');g.fillStyle=q;g.fillRect(-16,-16,32,32)});const o=c.globalAlpha;c.globalAlpha=cl(o*a,0,1);c.drawImage(s.c,x-r,y-r,r*2,r*2);c.globalAlpha=o}
+function tx(c,s,x,y,z,f,al='center',w=600,ol){c.font=w+' '+z+'px Fredoka, sans-serif';c.textAlign=al;c.textBaseline='middle';if(ol){c.strokeStyle=ol;c.lineWidth=z/4;c.lineJoin='round';c.strokeText(s,x,y)}c.fillStyle=f;c.fillText(s,x,y)}
+function wrap(c,s,w){const o=[];let l='';for(const p of s.split(' ')){const n=l?l+' '+p:p;if(c.measureText(n).width>w&&l){o.push(l);l=p}else l=n}o.push(l);return o}
+function heart(c,x,y,s,f){c.beginPath();c.moveTo(x,y+s*.5);c.bezierCurveTo(x-s*1.05,y-s*.1,x-s*.5,y-s*.85,x,y-s*.25);c.bezierCurveTo(x+s*.5,y-s*.85,x+s*1.05,y-s*.1,x,y+s*.5);c.fillStyle=f;c.fill()}
+function gem(c,x,y,r,f){pg(c,[x,y-r*1.2,x+r,y-r*.4,x+r*.65,y+r,x-r*.65,y+r,x-r,y-r*.4],lg(c,x-r,y-r,x+r,y+r,sh(f,.5),f,sh(f,-.3)),sh(f,-.45),r*.12);pg(c,[x,y-r*1.2,x+r*.4,y-r*.2,x,y+r,x-r*.4,y-r*.2],sh(f,.6)+'99')}
+
+/* ===== PERSONAGENS ===== */
+function eye(c,x,y,s=1,f='#2a2140'){el(c,x,y,1.15*s,1.6*s,f);el(c,x+.35*s,y-.55*s,.5*s,.55*s,'#fff')}
+function drawChar(c,x,y,d,ph,mv,o){
+ el(c,x,y,7,2.4,'#1a264440');c.save();c.translate(x,y);if(d===1)c.scale(-1,1);
+ const sd=d===1||d===2,up=d===3,sw=mv?sn(ph):0,bob=mv?-Math.abs(sn(ph))*.9:sn(T*2.4+x)*.25,cl2=o.coat?'#f4f7fb':o.cloth,H=o.hair,sk=o.skin;
+ const leg=sh(o.cloth,-.55);
+ if(sd){rr(c,-2+sw*2.8,-5,3.6,5,1.5,sh(leg,-.2));rr(c,-2-sw*2.8,-5,3.6,5,1.5,leg)}else{rr(c,-4,-5-Math.max(0,sw)*1.6,3.5,5,1.5,leg);rr(c,.5,-5-Math.max(0,-sw)*1.6,3.5,5,1.5,leg)}
+ c.translate(0,bob);
+ const hairBack=()=>{if(o.hs===1)rr(c,sd?-8:-7.6,-21,sd?9:15.2,14,5,sh(H,-.18));if(o.hs===2){const bx=up?0:sd?-7:6;for(let i=0;i<4;i++)el(c,bx-(sd?i*.3:0),-14+i*2.7,2.3-i*.25,1.9,i%2?H:sh(H,-.15));el(c,bx-(sd?1:0),-4,1.3,1.2,'#ffd65c')}};
+ if(o.cape)qd(c,[-5,-12,-9,-5,-7.5,-1,0,1,7.5,-1,9,-5,5,-12],sh(o.cape,-.2));
+ if(!up)hairBack();
+ if(o.pack&&!up)rr(c,sd?-8:-6.5,-12,sd?5:13,8,2.5,'#8b5a2b');
+ if(o.shield&&up)el(c,0,-8,5,5.5,'#b78a3a');
+ rr(c,-5.3,-13,10.6,10,3.6,lg(c,-5,0,5,0,sh(cl2,.18),cl2,sh(cl2,-.18)));
+ if(o.coat){if(!up){pg(c,[-2,-13,2,-13,0,-8],o.cloth);ln(c,[0,-8,0,-4],'#b9c6d8',.6)}}else{rr(c,-5.2,-6.2,10.4,1.7,.6,sh(cl2,-.45));if(!up)rr(c,-1,-6.4,2.2,2.1,.5,'#ffd65c')}
+ const arm=(ax,s)=>{ln(c,[ax,-11,ax+(sd?s*2.6:Math.sign(ax)*.6),-6.6-(sd?0:s*.8)],sh(cl2,-.1),2.9);el(c,ax+(sd?s*2.8:Math.sign(ax)*.7),-5.8-(sd?0:s*.8),1.4,1.4,sk)};
+ if(sd)arm(.4,-sw);else{arm(-5.4,sw);arm(5.4,-sw)}
+ if(o.shield&&!up){el(c,sd?3.4:-6.5,-7.5,sd?2.6:3.7,4.2,'#d9a441');el(c,sd?3.4:-6.5,-7.5,sd?1.7:2.6,3,'#c83c46')}
+ if(o.staff){ln(c,[7.5,1,7.5,-20],'#7d5530',1.4);glow(c,7.5,-22,7,o.staff,.7+sn(T*3)*.2);gem(c,7.5,-22,2.4,o.staff)}
+ const hy=-18.6;
+ if(o.hs===3)for(let i=0;i<11;i++){const a=Math.PI*(up?i/5.5:.85+i/10*1.3);el(c,cs(a)*7.4,hy-.5+sn(a)*7.2,2.9,2.9,i%2?H:sh(H,-.12))}
+ el(c,0,hy,7.4,7.1,up?H:lg(c,-5,hy-6,4,hy+7,sh(sk,.15),sk,sh(sk,-.1)));
+ if(!up){
+  if(sd){el(c,-1.5,hy+1.2,1.2,1.6,sh(sk,-.12));eye(c,3.6,hy+.8);el(c,4.6,hy+3.3,1.4,.9,'#ff7d8d77');ln(c,[4.6,hy+4.6,5.6,hy+4.3],'#8c4040',.6)}
+  else{eye(c,-2.8,hy+.9);eye(c,2.8,hy+.9);el(c,-4.7,hy+3.3,1.5,1,'#ff7d8d77');el(c,4.7,hy+3.3,1.5,1,'#ff7d8d77');qd(c,[-1.2,hy+3.8,0,hy+5,1.2,hy+3.8],null,'#8c4040',.65)}
+  c.beginPath();if(sd){c.arc(-.5,hy-.2,7.7,Math.PI*.62,Math.PI*1.93);c.quadraticCurveTo(4,hy-4,1.5,hy-3.4);c.quadraticCurveTo(-2,hy-2.5,-2.2,hy+1);c.quadraticCurveTo(-4,hy+3,-3,hy+6)}
+  else{c.arc(0,hy-.2,7.8,Math.PI*.93,Math.PI*2.07);c.quadraticCurveTo(6,hy-2,4.2,hy-3.2);c.quadraticCurveTo(1,hy-2,-.6,hy-4);c.quadraticCurveTo(-3,hy-1.6,-5.8,hy-2)}
+  c.closePath();c.fillStyle=lg(c,-4,hy-8,4,hy+2,sh(H,.25),H);c.fill();
+ }else{el(c,-1.6,hy-2.6,3.4,2.6,sh(H,.18));hairBack();if(o.pack)rr(c,-6,-12.5,12,9.5,3,'#8b5a2b','#5e3a18',.7),rr(c,-4,-8,8,4,1.5,'#a97038')}
+ if(o.beard&&!up){const b=sd?2.5:0;qd(c,[b-5.4,hy+2,b-5,hy+10,b,hy+11.5,b+5,hy+10,b+(sd?3.4:5.4),hy+2,b+1,hy+4.5,b-5.4,hy+2],o.beard);ln(c,[b-1,hy+4.6,b+1,hy+4.6],'#a0605a',.6)}
+ const h=o.hat;
+ if(h==='mage'){const q=o.hatc||'#6b3fb0';qd(c,[-7,hy-4,-4,hy-11,1.5,hy-18.5,3.5,hy-11,7,hy-4],lg(c,-5,0,6,0,sh(q,.25),q));el(c,0,hy-3.8,10,2.6,sh(q,-.15));el(c,0,hy-4.6,6.9,1.5,'#ffd65c');if(!up)gem(c,sd?3:0,hy-4.7,1.2,'#8fe9ff')}
+ if(h==='explorer'){el(c,0,hy-3.7,10.6,2.9,'#9a6a35');rr(c,-6.2,hy-10.4,12.4,7.2,4,lg(c,-6,0,6,0,'#d09c59','#a97439'));rr(c,-6.2,hy-5.4,12.4,1.7,.5,'#5c3a1b')}
+ if(h==='goggles'){ln(c,[-7.4,hy-3.6,7.4,hy-3.6],'#4d3a2e',1.7);if(sd){el(c,4,hy-4,2.6,2.6,'#c99a3e');el(c,4,hy-4,1.7,1.7,'#8fe4ff')}else if(!up)mir(c,()=>{el(c,3,hy-4.2,2.8,2.7,'#c99a3e');el(c,3,hy-4.2,1.9,1.8,'#8fe4ff');el(c,2.5,hy-4.9,.7,.6,'#fff')})}
+ if(h==='band'){const q=o.band||'#d8343f';ln(c,[-7.5,hy-2.6,0,hy-3.8,7.5,hy-2.6],q,2);if(up||sd){const a=up?0:-7.5;ln(c,[a,hy-2.6,a-3,hy+1+sn(T*5)],q,1.5);ln(c,[a,hy-2.6,a-1,hy+2.5],q,1.4)}}
+ if(o.glasses&&!up)mir(c,()=>{c.beginPath();c.arc(2.8,hy+.9,2.2,0,TAU);c.strokeStyle='#c99a3e';c.lineWidth=.7;c.stroke()});
+ c.restore()}
+function drawNimbus(c,x,y,s=1){c.save();c.translate(x,y+sn(T*2.6)*1.5*s);c.scale(s,s);const g=lg(c,0,-8,0,7,'#ffffff','#cfe6f8');for(const p of[[-6,1,4.2],[6,1,4],[-2.5,-3,5],[3.2,-2,4.6],[0,1.6,5.6]])el(c,p[0],p[1],p[2],p[2]*.95,g);
+ eye(c,-2.3,0,.95);eye(c,2.3,0,.95);el(c,-4.8,2.4,1.5,.9,'#ff8fa588');el(c,4.8,2.4,1.5,.9,'#ff8fa588');qd(c,[-1,2.4,0,3.6,1,2.4],null,'#59506f',.6);c.restore()}
+
+/* ===== INIMIGOS ===== */
+const FOE={
+ sylph(c,e){const w=sn(T*9+e.s)*4;glow(c,0,-9,15,'#b8fff0',.5);mir(c,()=>qd(c,[2,-10,9,-18-w,14,-12-w,8,-7,2,-7],'#d8fff4cc'));qd(c,[-5,-9,-7,-1,w*.6,2,6,-2,5,-9],'#7fe0cb');ball(c,0,-11,6,'#a8f3df');eye(c,-2,-11);eye(c,2,-11);qd(c,[-1,-16,2,-21,5,-18],null,'#e6fff8',1.6)},
+ aquon(c,e){const q=e.z?1.12:1+sn(T*5+e.s)*.07;c.save();c.scale(2-q,q);qd(c,[-8.5,-3,-9,-13,0,-14.5,9,-13,8.5,-3,8,1,0,.6,-8,1,-8.5,-3],lg(c,0,-15,0,0,'#a9ebff','#3fa4ee','#2668c8'));el(c,-3,-10.5,2.4,1.5,'#ffffffb5');c.restore();eye(c,-2.6,-6);eye(c,2.6,-6);ln(c,[-1.2,-3,1.2,-3],'#173f7e',.7)},
+ ignix(c,e){const f=sn(T*13+e.s)*1.5;glow(c,0,-8,17,'#ff9c3a',.6);qd(c,[-7,-5,-9,-13,-3,-14,-2,-20-f,2,-21-f,3,-14,6,-15+f,9,-8,6,-3,0,2,-7,-5],'#f2542d');qd(c,[-4.5,-4,-5,-10,0,-15-f,5,-9,4.5,-4,0,0,-4.5,-4],'#ffbf3f');el(c,0,-5,2.8,3.2,'#fff2a6');eye(c,-2.2,-7);eye(c,2.2,-7);ln(c,[-4,-10,-1.5,-8.8],'#7a1d10',.9);ln(c,[4,-10,1.5,-8.8],'#7a1d10',.9)},
+ voltrix(c,e){c.save();c.translate(e.st===1?rnd(-1.4,1.4):0,0);glow(c,0,-8,18,'#ffe45c',.55+rnd(.2));for(let i=0;i<4;i++){const a=i*1.57+T*3,r=8;ln(c,[cs(a)*r,-8+sn(a)*r,cs(a+.3)*(r+3),-8+sn(a+.3)*(r+3),cs(a)*(r+6),-8+sn(a)*(r+6)],'#fff3a0',1.1)}ball(c,0,-8,6.8,e.st===1?'#ff8a5c':'#8d7bf0');eye(c,-2.4,-8);eye(c,2.4,-8);ln(c,[-4,-11.6,-1.2,-10.2],'#2a1d5c',1);ln(c,[4,-11.6,1.2,-10.2],'#2a1d5c',1);c.restore()},
+ lodo(c,e){const w=sn(T*3+e.s);el(c,0,-.5,10+w,3.2,'#5b3a22');qd(c,[-11,0,-13,-9-w,-5,-11,0,-13+w,6,-11,14,-8+w,11,0],lg(c,0,-12,0,0,'#b98550','#75502f'));qd(c,[-9,-8,-9,-13,-2,-12.5,4,-14.5,9,-8.5,6,-7.5,4,-9.5,0,-7,-3,-9.5,-6,-6.5,-9,-8],'#6da844');for(const x of[-5,0,5])ln(c,[x,-12,x+sn(T*3+x)*1.5,-16.5],'#8fcb5b',1.2);el(c,8,-3,2,1.4,'#9a9a9f');el(c,-8,-2.5,1.6,1.1,'#8a8a90');ln(c,[-1.5,-3,0,-2.4,1.8,-3],'#3b230f',.8);for(const x of[-2.4,2.8]){el(c,x,-6,1.5,1.9,'#fff6c8');el(c,x,-5.6,.8,1,'#2b170a')}}};
+
+/* ===== CHEFES ===== */
+function bossEye(c,x,y,o){el(c,x,y,2.3,2.6,o?'#ffffff':'#ffd0f6');el(c,x,y+.2,1.2,1.7,o?'#3a2a55':'#d51fa4');ln(c,[x-2.8,y-1.6,x+2.6,y-3.6],'#2b1738',1.1)}
+const BOSS={
+ aeron(c,o){const f=sn(T*6)*6;mir(c,()=>{for(let i=3;i>=0;i--)qd(c,[5,-2,17+i*3,-24+i*5-f,33-i*2,-12+i*6-f,20,i*2,5,6],['#f0fff8','#bfeadb','#8ccfbe','#5fae9f'][i]);ln(c,[5,16,7,22],'#e0a03a',3);ln(c,[4,23,7,22,10,23],'#e0a03a',1.5)});
+  qd(c,[8,10,20,14,21,4+f*.4],null,'#b98850',2.5);el(c,21,4+f*.4,3,3,'#7d5530');ball(c,0,6,12,'#c99a62',13);ball(c,0,-9,10.5,'#f2f5ea');mir(c,()=>{pg(c,[4,-16,10,-24,9.5,-13],'#d9ddcc');bossEye(c,4,-10,o)});qd(c,[-3.4,-7,0,-9.5,3.4,-7,2,0,0,2,-2,0,-3.4,-7],'#f4b13c');mir(c,()=>qd(c,[0,2,4,6,8,1],null,'#e3e8d8',2))},
+ aquaria(c,o){for(let i=9;i>=0;i--){const x=sn(T*2.4+i*.75)*(3+i*2.1),y=-8+i*3.6;ball(c,x,y,10.5-i*.55,i%2?'#2f95d8':'#38b6d8');el(c,x,y+2,5-i*.25,4-i*.2,'#c8f6ee99')}
+  c.save();c.translate(sn(T*2.4)*3,0);mir(c,()=>{qd(c,[6,-14,19,-26,18,-10,19,-3,7,-6],'#57e0d4');ln(c,[8,-12,16,-17],'#249c9c',.8);ln(c,[8,-10,16,-10],'#249c9c',.8)});ball(c,0,-12,11.5,'#39b7e0',10);pg(c,[-3,-21,0,-29,3,-21],'#57e0d4');mir(c,()=>bossEye(c,4.6,-13,o));el(c,0,-6,6,3,'#b9f3ee');mir(c,()=>pg(c,[2,-5,4,-5,3,-1],'#fff'));if(sn(T*4)>0)ln(c,[0,-4,0,1,-1.5,3],'#ff5d7c',1);c.restore()},
+ ignis(c,o){const f=sn(T*5)*6;glow(c,0,-2,42,'#ff9a3a',.6);mir(c,()=>{['#c8352a','#ee5a2c','#ff9a35','#ffd24a'].forEach((k,j)=>{const i=3-j;qd(c,[4,-4,14+i*3,-30+i*8-f,34-i*3,-22+i*9-f,24,-4+i*4,4,7],k)});qd(c,[2,10,8,22+f*.3,14,27,3,24,0,12],'#ff9a35')});qd(c,[-3,10,0,32,3,10],'#ffd24a');ball(c,0,2,10.5,'#f2672f',12);el(c,0,6,6,7,'#ffc04a');ball(c,0,-12,8.5,'#ff8236');for(let i=-1;i<2;i++)qd(c,[i*2,-18,i*7,-28-sn(T*7+i)*2,i*4+1,-19],'#ffd24a');mir(c,()=>bossEye(c,3.6,-13,o));pg(c,[-2.6,-10,2.6,-10,0,-4.5],'#6b3014')},
+ tempestia(c,o){const f=sn(T*4)*6;mir(c,()=>{pg(c,[6,-2,18,-25-f,37,-18-f,30,-9-f*.5,28,0,20,-2,17,8],'#54428f');ln(c,[6,-2,18,-25-f,28,0],'#8c74d6',1.4);ln(c,[18,-25-f,20,-2],'#8c74d6',1);rr(c,4,14,7,8,3,'#4a4f7d')});qd(c,[8,14,28,24,30,8],null,'#5b618f',5);pg(c,[26,9,34,9,30,1],'#ffe05a');ball(c,0,6,13.5,'#646b9c',14);for(let i=0;i<4;i++)rr(c,-6,i*4.2,12,3.2,1.5,'#c6c8ea');ball(c,0,-13,11,'#6d74a8',9.5);mir(c,()=>{qd(c,[5,-20,14,-24,13,-33,7,-27,2,-21],'#ffe05a');bossEye(c,5,-15,o)});el(c,0,-7,6.5,4,'#8a91c2');mir(c,()=>{el(c,2.2,-8,.9,.8,'#2b2b4c');pg(c,[3,-4.6,5,-4.8,4,-1.5],'#fff')})},
+ verdantis(c,o){mir(c,()=>{ln(c,[5,14,7,25],'#76512f',4);rr(c,5,23,4.4,3,1,'#3a2617');ln(c,[4,-18,10,-27,9,-38],'#8a6137',2.8);ln(c,[10,-27,19,-32,21,-39],'#8a6137',2.3);ln(c,[14,-30,15,-38],'#8a6137',1.8);for(const p of[[9,-38],[21,-39],[15,-38],[10,-28],[18,-32]])el(c,p[0],p[1],3.1,2.3,'#6cc04a');el(c,17,-40,1.6,1.6,'#ffb0dc')});ball(c,0,6,12.5,'#a9743f',14);el(c,0,10,7,8,'#eed5a4');mir(c,()=>el(c,8,2,3.5,2.4,'#6cc04a'));ball(c,0,-12,9,'#b8824a',9.5);mir(c,()=>{qd(c,[7,-14,17,-19,15,-11,11,-9,7,-11],'#c9965b');bossEye(c,4,-13,o)});el(c,0,-6,4.6,3.6,'#eed5a4');el(c,0,-8,2,1.4,'#3a2617')},
+ malgron(c,o){const f=sn(T*3);glow(c,0,0,42,'#a743e8',.45);qd(c,[-9,-8,-21-f*2,14,-18,26,-9,21,-5,27,0,22,5,27,9,21,18,26,21+f*2,14,9,-8],lg(c,0,-10,0,26,'#5c2b92','#22103f'));pg(c,[-4,-3,4,-3,6,23,-6,23],'#3a1a63');ln(c,[-4,-3,-6,23],'#d9a441',1);ln(c,[4,-3,6,23],'#d9a441',1);qd(c,[-6,-22,-2,-38,9,-35,5,-27,7,-21],'#5c2b92');ball(c,0,-13,13,'#6a35a5',13.5);el(c,0,-10.5,8.6,8.4,'#140a24');mir(c,()=>{glow(c,3.6,-11,6,'#ff5ad0',.8);qd(c,[1.4,-10.5,4,-15,6.6,-12.5,4,-8.5,1.4,-10.5],o?'#ffd6f5':'#ff6bd6')});qd(c,[-3,-5.5,0,-3.5,3,-5.5],null,'#ff6bd6',.9);ln(c,[20,24,20,-18],'#3b2552',2.4);glow(c,20,-23,15,'#ff5ad0',.7+f*.2);ball(c,20,-23,5,'#d94ce0');el(c,18,2,3,3,'#8d6bb8')}};
+
+/* ===== OBJETOS DO CENÁRIO (o.x,o.y = base do objeto) ===== */
+const shadow=(g,w,h=3)=>el(g,0,0,w,h,'#12203a44');
+const window_=(g,x,y,w,h)=>{g.beginPath();g.moveTo(x-w/2,y);g.lineTo(x-w/2,y-h+w/2);g.arc(x,y-h+w/2,w/2,Math.PI,0);g.lineTo(x+w/2,y);g.closePath();g.fillStyle=lg(g,0,y-h,0,y,'#fff3b5','#ffbe55');g.fill();g.strokeStyle='#a37a45';g.lineWidth=1;g.stroke();ln(g,[x,y-h+1,x,y],'#a37a45',.6);ln(g,[x-w/2,y-h*.45,x+w/2,y-h*.45],'#a37a45',.6)};
+const roof=(g,x,y,w,h,f)=>{pg(g,[x-w/2-4,y,x-w/2+6,y-h,x+w/2-6,y-h,x+w/2+4,y],lg(g,0,y-h,0,y,sh(f,.3),f,sh(f,-.2)));g.save();g.beginPath();pgc(g,[x-w/2-4,y,x-w/2+6,y-h,x+w/2-6,y-h,x+w/2+4,y]);g.clip();for(let j=0;j<h/4.5;j++)for(let i=-1;i<w/6+2;i++){g.beginPath();g.arc(x-w/2-4+i*6+(j%2)*3,y-h+j*4.5,3,0,Math.PI);g.strokeStyle=sh(f,-.35)+'99';g.lineWidth=.7;g.stroke()}g.restore();rr(g,x-w/2+4,y-h-1.6,w-8,3,1.5,sh(f,-.3));rr(g,x-w/2-5,y-1.5,w+10,3,1.5,sh(f,-.35))};
+const pgc=(g,p)=>{for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath()};
+const bloom=(g,R,x,y,r,n,k)=>{for(let i=0;i<n;i++){const a=R()*TAU,q=R()*r;el(g,x+cs(a)*q,y+sn(a)*q*.8,1.1,1.1,k[R()*k.length|0])}};
+const archPath=(g,w,h)=>{g.beginPath();g.moveTo(-w,0);g.lineTo(-w,-h+w);g.arc(0,-h+w,w,Math.PI,0);g.lineTo(w,0);g.closePath()};
+function swirl(c,x,y,w,h,k,a=1){c.save();c.translate(x,y);archPath(c,w,h);c.fillStyle=lg(c,0,-h,0,0,sh(k,.65),k,sh(k,-.25));c.globalAlpha*=a;c.fill();c.clip();for(let i=0;i<5;i++){c.beginPath();for(let j=0;j<16;j++){const q=j/16,an=q*5+T*2.4+i*TAU/5;c.lineTo(cs(an)*q*w*1.3,-h/2+sn(an)*q*h*.6)}c.strokeStyle='#ffffffaa';c.lineWidth=1.2;c.stroke()}glow(c,0,-h/2,w,'#ffffff',.6);c.restore();
+ for(let i=0;i<5;i++){const q=(T*.5+i*.37)%1;glow(c,x+sn(i*9+T)*w,y-q*h*1.35,2.2,sh(k,.4),1-q)}}
+const stones=(g,k='#e6dcc6')=>mir(g,()=>{for(let i=0;i<5;i++)rr(g,9.5+(i%2?0:-.4),-6-i*5.4,i%2?6.4:7.2,5,1.3,lg(g,9,0,17,0,sh(k,.2),k,sh(k,-.25)),sh(k,-.4),.5)});
+const OBJ={
+ tree(c,o){dS(c,SP('tr'+o.k2+o.v,46,56,23,50,g=>{shadow(g,13,4);ln(g,[0,0,0,-16],'#7c5532',5);ln(g,[1.5,0,1.5,-14],'#5f3f25',1.6);ln(g,[0,-12,6,-20],'#7c5532',2.4);const f=o.k2,P=[[-9,-21,9],[9,-21,9.5],[0,-18,9.5],[-5,-32,9.5],[7,-32,9],[0,-39,7.5]];P.forEach(p=>ball(g,p[0],p[1]+1.5,p[2]+.6,sh(f,-.3)));P.forEach(p=>ball(g,p[0],p[1],p[2],f));const R=rng(o.v*99+7);for(let i=0;i<16;i++){const a=R()*TAU,q=R()*13;el(g,cs(a)*q-2,-28+sn(a)*q,1.7,1.1,sh(f,R()>.4?.35:-.15)+'aa')}if(o.fl)bloom(g,R,0,-28,16,34,['#ffffff','#f3d8ff','#e0b0f5'])}),o.x,o.y)},
+ pine(c,o){dS(c,SP('pi'+o.k2,34,54,17,49,g=>{shadow(g,10);ln(g,[0,0,0,-10],'#584234',4);for(let i=0;i<4;i++){const w=13-i*2.6,y=-6-i*9.5;qd(g,[-w,y,-w*.35,y-6,0,y-17,w*.35,y-6,w,y,0,y+4,-w,y],lg(g,-w,0,w,0,sh(o.k2,.28),o.k2,sh(o.k2,-.3)))}}),o.x,o.y)},
+ cactus(c,o){dS(c,SP('ca',28,36,14,32,g=>{shadow(g,8);const k='#4f9a58';ln(g,[0,-1,0,-25],sh(k,-.25),8.4);ln(g,[0,-1,0,-25],k,7);ln(g,[0,-10,-8,-11,-8,-18],k,4.4);ln(g,[0,-14,8,-15,8,-22],k,4.4);ln(g,[-1.8,-3,-1.8,-24],sh(k,.4),1.1);ln(g,[1.5,-3,1.5,-24],sh(k,-.3),.8);el(g,0,-29,2.6,1.9,'#ff7fa8');el(g,8,-24.5,1.7,1.3,'#ff7fa8')}),o.x,o.y)},
+ bush(c,o){dS(c,SP('bu'+o.k2+(o.fl||0),24,21,12,18,g=>{shadow(g,9,2.6);const f=o.k2;for(const p of[[-5,-5,5],[5,-5,5],[0,-8.5,6.2],[0,-4,5.2]])ball(g,p[0],p[1],p[2],f);const R=rng(5);if(o.fl)bloom(g,R,0,-7,8,13,['#d9a6f2','#f5e0ff','#b87fe0']);else for(let i=0;i<7;i++)el(g,R()*14-7,-3-R()*9,1.4,.9,sh(f,.4))}),o.x,o.y)},
+ coffee(c,o){dS(c,SP('cf',24,25,12,22,g=>{shadow(g,8,2.5);ln(g,[0,0,0,-8],'#6b4a2e',2);for(const p of[[-4,-6,5],[4,-6,5],[0,-11,6],[0,-16,3.8]])ball(g,p[0],p[1],p[2],'#2f7d3b');const R=rng(3);for(let i=0;i<13;i++)el(g,R()*14-7,-4-R()*13,1.2,1.2,i%4?'#e2323a':'#f7c24a')}),o.x,o.y)},
+ rock(c,o){dS(c,SP('ro'+o.k2+(o.big||0),o.big?56:26,o.big?46:20,o.big?28:13,o.big?41:16,g=>{const z=o.big?2.1:1,f=o.k2;shadow(g,10*z,3*z);qd(g,[-10*z,0,-11*z,-9*z,-3*z,-13*z,4*z,-17*z,8*z,-9*z,13*z,-3*z,9*z,1*z,0,3*z,-10*z,0],lg(g,-6*z,-14*z,6*z,2,sh(f,.4),f,sh(f,-.3)));ln(g,[-2*z,-12*z,1*z,-7*z,0,-2*z],sh(f,-.35),.8);qd(g,[-8*z,-8*z,-4*z,-13*z,2*z,-12*z],null,sh(f,.6),1);el(g,-5*z,-1,4*z,1.5,'#6ba34a88')}),o.x,o.y)},
+ fire(c,o){glow(c,o.x,o.y-8,14,'#ff8c3a',.5+sn(T*3+o.x)*.15);dS(c,SP('fi',22,26,11,23,g=>{shadow(g,8);gem(g,-4,-6,4.5,'#ff8a3c');gem(g,4.5,-5,3.6,'#ff6238');gem(g,0,-11,6,'#ffa548')}),o.x,o.y)},
+ lamp(c,o){dS(c,SP('la',16,38,8,35,g=>{shadow(g,4,1.6);ln(g,[0,0,0,-24],'#4b4a5c',2);rr(g,-3,-2.5,6,3,1,'#4b4a5c');rr(g,-3.4,-32,6.8,8,2,lg(g,0,-32,0,-24,'#fff6c2','#ffbf4c'),'#4b4a5c',1);pg(g,[-5,-31.5,0,-35,5,-31.5],'#4b4a5c')}),o.x,o.y);glow(c,o.x,o.y-28,17,'#ffd77a',.55+sn(T*4+o.x)*.06)},
+ mill(c,o){dS(c,SP('mi',44,66,22,61,g=>{shadow(g,15,4);pg(g,[-12,0,-8,-40,8,-40,12,0],lg(g,-12,0,12,0,'#fffaf0','#efe2c8','#c2ac8a'));for(let i=0;i<5;i++)ln(g,[-10+i%2*7,-6-i*7,-5+i%2*7,-6-i*7],'#b9a482',.9);pg(g,[-11,-39,0,-57,11,-39],lg(g,-10,0,10,0,'#57bca5','#2b8577'));rr(g,-4,-12,8,12,4,'#855a34');window_(g,0,-23,5,7)}),o.x,o.y);c.save();c.translate(o.x,o.y-41);c.rotate(T*(o.sp||1.1));for(let i=0;i<4;i++){c.rotate(Math.PI/2);ln(c,[0,0,0,-25],'#8a633c',1.4);pg(c,[.5,-6,8,-7,8,-24,.5,-25],'#fff7e2ee','#b9925c',.6);ln(c,[.5,-12,8,-12.5],'#b9925c',.5);ln(c,[.5,-18,8,-18.5],'#b9925c',.5)}el(c,0,0,2.6,2.6,'#e0a83a');c.restore()},
+ sign(c,o){dS(c,SP('si',24,24,12,21,g=>{shadow(g,6,2);ln(g,[0,0,0,-12],'#6d4a2a',2.4);rr(g,-10,-19,20,11,2,lg(g,0,-19,0,-8,'#d6a566','#a97740'),'#6d4a2a',1);for(let i=0;i<3;i++)ln(g,[-6,-16.4+i*2.8,6-i*2,-16.4+i*2.8],'#6d4a2a',.8)}),o.x,o.y)},
+ totem(c,o){const k=o.on?'#ffd24a':o.cor;if(o.on){c.save();c.globalAlpha=.4+sn(T*3)*.1;c.fillStyle=lg(c,0,o.y-120,0,o.y,'#fff3a800','#fff3a8');c.fillRect(o.x-8,o.y-120,16,118);c.restore()}
+  dS(c,SP('to'+o.on,32,48,16,43,g=>{const f=o.on?'#e2b54e':'#9ba3b2';shadow(g,13,4);rr(g,-12,-5,24,7,2,lg(g,0,-5,0,2,sh(f,.2),sh(f,-.3)));rr(g,-9.5,-9,19,5,1.5,f);pg(g,[-7.5,-8,-5.5,-34,0,-41,5.5,-34,7.5,-8],lg(g,-7,0,7,0,sh(f,.45),f,sh(f,-.3)),sh(f,-.45),.7);ln(g,[-4,-12,4,-12],sh(f,-.4),.7)}),o.x,o.y);
+  glow(c,o.x,o.y-23,12,k,.7+sn(T*3)*.2);c.beginPath();for(let i=0;i<14;i++){const a=i*.62,r=.4+i*.22;c.lineTo(o.x+cs(a)*r,o.y-25+sn(a)*r)}c.strokeStyle='#fff';c.lineWidth=1.1;c.lineCap='round';c.stroke();for(let i=0;i<2;i++)qd(c,[o.x-3,o.y-17.5+i*3,o.x-1.5,o.y-19.5+i*3,o.x,o.y-17.5+i*3,o.x+1.5,o.y-15.5+i*3,o.x+3,o.y-17.5+i*3],null,'#ffffff',1);
+  if(!o.on)tx(c,'?',o.x,o.y-50+sn(T*3)*2,13,'#ffe36e','center',700,'#4d3410')},
+ portal(c,o){if(o.on)swirl(c,o.x,o.y,10.5,33,o.cor);else{c.save();c.translate(o.x,o.y);archPath(c,10.5,33);c.fillStyle='#262b3f';c.fill();c.restore()}
+  dS(c,SP('po'+o.cor+o.on,50,60,25,54,g=>{const k=o.on?'#ebe0c8':'#8e8c94';mir(g,()=>el(g,13,1,7,2.6,'#12203a44'));stones(g,k);g.beginPath();g.arc(0,-25,17,Math.PI,0);g.arc(0,-25,10.5,0,Math.PI,true);g.closePath();g.fillStyle=lg(g,-17,-40,17,-25,sh(k,.3),k,sh(k,-.25));g.fill();g.strokeStyle=sh(k,-.4);g.lineWidth=.6;g.stroke();for(let i=1;i<7;i++){const a=Math.PI+i*Math.PI/7;ln(g,[cs(a)*10.8,-25+sn(a)*10.8,cs(a)*16.7,-25+sn(a)*16.7],sh(k,-.35),.6)}g.beginPath();g.arc(0,-25,12.2,Math.PI,0);g.strokeStyle=o.on?'#eebb45':'#77727a';g.lineWidth=1.3;g.stroke();gem(g,0,-45,5,o.on?o.cor:sh(o.cor,-.5));if(!o.on){for(const s of[1,-1])for(let i=-4;i<5;i++){g.beginPath();g.ellipse(i*2.7,-15+i*2.9*s,1.8,1.3,s*.8,0,TAU);g.strokeStyle='#b9bcc9';g.lineWidth=.9;g.stroke()}rr(g,-4.5,-17.5,9,7.5,1.5,'#e0ac3f','#7d5718',.7);g.beginPath();g.arc(0,-17.5,2.8,Math.PI,0);g.strokeStyle='#d6d8e0';g.lineWidth=1.4;g.stroke();el(g,0,-14,1.1,1.4,'#59390d')}}),o.x,o.y);
+  if(o.on)glow(c,o.x,o.y-45,11,o.cor,.6);if(o.lbl){const s=o.lbl+(o.done?' ✓':'');c.font='600 8px Fredoka';const w=c.measureText(s).width+12;rr(c,o.x-w/2,o.y-65,w,12,6,'#0f1d45dd',o.cor+'aa',.7);tx(c,s,o.x,o.y-58.7,8,o.on?'#fff':'#a9b1c9')}},
+ gate(c,o){if(o.on)swirl(c,o.x,o.y,13,40,'#8f45d6');dS(c,SP('ga'+o.on,66,66,33,60,g=>{const k='#a9a5b4';mir(g,()=>{el(g,19,1,10,3,'#12203a44');for(let i=0;i<6;i++)rr(g,13,-7-i*6.2,i%2?12:13.5,6,1.3,lg(g,13,0,26,0,sh(k,.25),k,sh(k,-.3)),sh(k,-.45),.5)});g.beginPath();g.arc(0,-32,25,Math.PI,0);g.arc(0,-27,13,0,Math.PI,true);g.closePath();g.fillStyle=lg(g,0,-58,0,-30,sh(k,.3),k);g.fill();g.strokeStyle=sh(k,-.45);g.lineWidth=.8;g.stroke();if(!o.on){archPath(g,13,40);g.fillStyle=lg(g,-13,0,13,0,'#8d5c35','#6c4225','#4d2d17');g.fill();for(let i=-2;i<3;i++)ln(g,[i*5,-34,i*5,0],'#3c2211',.7);for(const y of[-9,-25])ln(g,[-12,y,12,y],'#3f4152',2);el(g,0,-17,3,3,'#d9a441')}}),o.x,o.y);
+  for(let i=0;i<3;i++){const x=o.x+(i-1)*12,y=o.y-49-(i===1?4:0),a=i<o.n;if(a)glow(c,x,y,10,o.cor,.8);gem(c,x,y,3.4,a?o.cor:'#4b4d5e')}},
+ pillar(c,o){dS(c,SP('pl'+o.k2,26,52,13,46,g=>{const k=o.k2;shadow(g,11,3.5);rr(g,-10,-6,20,8,2,sh(k,-.15));rr(g,-7,-38,14,34,2,lg(g,-7,0,7,0,sh(k,.4),k,sh(k,-.35)));for(let i=-1;i<2;i++)ln(g,[i*3.5,-35,i*3.5,-7],sh(k,-.3)+'88',.8);rr(g,-9.5,-43,19,7,2,lg(g,0,-43,0,-36,sh(k,.45),k))}),o.x,o.y)},
+ pedestal(c,o){dS(c,SP('pe',30,22,15,18,g=>{shadow(g,12,4);rr(g,-11,-4,22,6,2,'#7d86a0');rr(g,-7,-12,14,10,2,lg(g,-7,0,7,0,'#dfe6f2','#9ba6c0','#6d7894'));rr(g,-9.5,-15,19,5,2,'#c9d3e6')}),o.x,o.y);const ok=o.cd<=0,y=o.y-27+sn(T*2.5)*2;if(ok)glow(c,o.x,y,20,'#59c8ff',.8);c.save();if(!ok)c.globalAlpha=.35;gem(c,o.x,y,6.5,ok?'#4fc3ff':'#7a87a0');c.restore();if(!ok){c.beginPath();c.arc(o.x,y,10,-Math.PI/2,-Math.PI/2+TAU*(1-o.cd/o.cm));c.strokeStyle='#9fe1ff';c.lineWidth=1.6;c.stroke()}},
+ fountain(c,o){dS(c,SP('fo',74,62,37,44,g=>{el(g,0,2,34,14,'#12203a33');el(g,0,0,32,13.5,'#b59c72');el(g,0,-4,32,13.5,'#eee3ca');el(g,0,-4.5,30,12,'#e3b144');el(g,0,-4.5,28,11,'#1f97b3');rr(g,-4,-24,8,20,2,lg(g,-4,0,4,0,'#fff8e6','#c7b48f'));el(g,0,-22,13,4.6,'#c7b48f');el(g,0,-24,13,4.6,'#f5ecd6');el(g,0,-24.4,11,3.6,'#37bfd1')}),o.x,o.y);
+  for(let i=0;i<3;i++){const q=(T*.5+i/3)%1;c.beginPath();c.ellipse(o.x,o.y-4,10+q*17,4+q*6.6,0,0,TAU);c.strokeStyle='rgba(210,255,255,'+(1-q)*.7+')';c.lineWidth=1;c.stroke()}
+  for(let i=0;i<6;i++){const a=i/6*TAU+.5,X=cs(a)*20,Y=sn(a)*7.5;qd(c,[o.x+cs(a)*9,o.y-25+sn(a)*3,o.x+X*.8,o.y-30+Y,o.x+X,o.y-4+Y],null,'#c9faffbb',1.4);el(c,o.x+X,o.y-4+Y,2+sn(T*8+i),1,'#ffffffaa')}
+  glow(c,o.x,o.y-35,16,'#6fe6ff',.7);gem(c,o.x,o.y-34+sn(T*2)*1,5.5,'#5fdcf5')},
+ observatory(c,o){dS(c,SP('ob',160,142,80,136,g=>{el(g,0,0,70,7,'#12203a33');
+   const k='#f1e6cf';mir(g,()=>{rr(g,30,-46,34,46,2,lg(g,30,0,64,0,k,'#cdb993'));rr(g,28,-51,38,7,2,'#fff7e4');window_(g,47,-13,11,22);for(const x of[32,59])rr(g,x,-44,5,44,1.5,lg(g,x,0,x+5,0,'#fffaf0','#c4b08a'))});
+   rr(g,-32,-62,64,62,2,lg(g,-32,0,32,0,'#fff8e8',k,'#d9c7a3'));rr(g,-36,-67,72,8,2,'#fffaf0');ln(g,[-35,-60,35,-60],'#e3b144',1.5);
+   g.beginPath();g.ellipse(0,-67,31,33,0,Math.PI,0);g.closePath();g.fillStyle=lg(g,-25,-100,25,-67,'#e7fdffcc','#8fdbe8aa','#5aa9c9aa');g.fill();g.strokeStyle='#e3b144';g.lineWidth=1.8;g.stroke();for(const x of[11,22]){g.beginPath();g.ellipse(0,-67,x,33,0,Math.PI,0);g.lineWidth=.8;g.stroke()}rr(g,-33,-70,66,5,2,'#e3b144');ln(g,[0,-100,0,-108],'#e3b144',1.5);el(g,0,-109,2.4,2.4,'#ffd65c');
+   mir(g,()=>{window_(g,21,-28,9,20);rr(g,10.5,-57,5.5,57,1.5,lg(g,10,0,16,0,'#fffaf0','#c4b08a'));rr(g,16.5,-56,9,18,0,'#1f9494');pg(g,[16.5,-38,21,-33,25.5,-38],'#1f9494');el(g,21,-47,2.5,2.5,'#ffd65c');rr(g,27,-57,5,57,1.5,lg(g,27,0,32,0,'#fffaf0','#c4b08a'))});
+   archPath(g,9,28);g.fillStyle=lg(g,-9,0,9,0,'#a9703d','#74451f');g.fill();g.strokeStyle='#e3b144';g.lineWidth=1.5;g.stroke();ln(g,[0,-27,0,0],'#4f2d12',1);el(g,-2.5,-11,1,1,'#ffd65c');el(g,2.5,-11,1,1,'#ffd65c');
+   for(let i=0;i<4;i++)rr(g,-13-i*3,0+i*1.5-1,26+i*6,2.4,.6,i%2?'#d8c8a6':'#f4ead4');
+   const R=rng(12);for(const x of[-62,-57,62,55,-36,36])for(let i=0;i<9;i++)el(g,x+R()*6-3,-46+i*(3+R()*1.5),2.2,1.6,R()>.5?'#5fa548':'#7fc05a')}),o.x,o.y);
+  c.save();c.translate(o.x,o.y-80);glow(c,0,0,19,'#ff9c3a',.9);ball(c,0,0,5,'#ffa53a');for(let i=0;i<3;i++){c.save();c.rotate(i*1.05);c.beginPath();c.ellipse(0,0,14,Math.abs(cs(T*.8+i))*12+.8,0,0,TAU);c.strokeStyle='#f2c14a';c.lineWidth=1.4;c.stroke();c.restore()}c.restore()},
+ shop(c,o){dS(c,SP('sh',84,80,42,75,g=>{el(g,0,0,36,5,'#12203a33');rr(g,16,-70,9,20,1,'#b3937a');rr(g,14.5,-71,12,3,1,'#8c6d57');rr(g,-28,-32,56,32,2,lg(g,0,-32,0,0,'#fff3d6','#e3cfa4'));for(const x of[-27,-9,9,27])ln(g,[x,-31,x,-1],'#8a5b34',2.2);ln(g,[-27,-31,27,-31],'#8a5b34',2.2);ln(g,[-27,-2,-9,-30],'#8a5b34',1.5);ln(g,[27,-2,9,-30],'#8a5b34',1.5);roof(g,0,-30,62,27,'#4f9d58');rr(g,-6.5,-19,13,19,6,'#8a5b34','#5e3b1e',1);el(g,3.5,-9,1,1,'#ffd65c');mir(g,()=>rr(g,13.5,-21,9,9,1,'#ffd877','#8a5b34',1.3))}),o.x,o.y);
+  c.save();c.translate(o.x-13,o.y-42);c.rotate(T*.6);for(let i=0;i<8;i++){c.rotate(TAU/8);rr(c,-1.8,-9.5,3.6,4,.6,'#e3b144')}el(c,0,0,7,7,'#e3b144');el(c,0,0,3.2,3.2,'#7d5718');c.restore();
+  for(let i=0;i<4;i++){const q=(T*.25+i/4)%1;el(c,o.x+20+sn(q*5+i)*4,o.y-73-q*24,2+q*5,2+q*4,'rgba(255,255,255,'+(1-q)*.5+')')}},
+ stall(c,o){dS(c,SP('st',58,58,29,53,g=>{el(g,0,0,26,4,'#12203a33');for(const x of[-23,23])ln(g,[x,0,x,-38],'#8a5b34',2.4);rr(g,-25,-15,50,15,2,lg(g,0,-15,0,0,'#c38a50','#8a5b34'));rr(g,-27,-17,54,4,1.5,'#dca566');
+   ln(g,[-19,-17,-15,-25],'#6d4a2a',1.2);ln(g,[-21,-24,-9,-30],'#d9a441',3.4);ln(g,[-11,-29,-8,-30.5],'#f5d47c',4.4);rr(g,-3.5,-33,4.4,16,2.2,'#fff','#9aa5b8',.7);ln(g,[-1.3,-27,-1.3,-19],'#e23b43',1.4);el(g,-1.3,-19,1.8,1.8,'#e23b43');
+   el(g,8,-23,5.5,5.5,'#bfeeffaa');g.strokeStyle='#8a5b34';el(g,7,-22.5,2.4,1.7,'#fff');el(g,9.5,-23,2,1.6,'#fff');rr(g,4.5,-18.5,7,2,1,'#8a5b34');for(let i=0;i<3;i++)rr(g,15,-19.5-i*2.6,8,2.4,.6,['#b8433f','#3a77b5','#4f9d58'][i]);
+   for(let i=0;i<8;i++){const x=-28+i*7;g.beginPath();g.moveTo(x+1.5,-50);g.lineTo(x+7,-50);g.lineTo(x+7,-37);g.arc(x+3.5,-37,3.5,0,Math.PI);g.closePath();g.fillStyle=i%2?'#fff3d8':'#45b8a5';g.fill()}rr(g,-27,-52,55,3,1.5,'#8a5b34')}),o.x,o.y);
+  c.save();c.translate(o.x+21,o.y-53);ln(c,[0,0,0,-9],'#5c6478',1.2);for(let i=0;i<3;i++){const a=T*4+i*TAU/3;ln(c,[0,-9,cs(a)*6,-9+sn(a)*2],'#5c6478',.8);el(c,cs(a)*6,-9+sn(a)*2,1.8,1.6,'#e8663d')}c.restore()},
+ chalet(c,o){dS(c,SP('cl'+(o.t||0),62,66,31,61,g=>{el(g,0,0,26,4,'#12203a33');rr(g,-20,-27,40,27,2,lg(g,0,-27,0,0,'#fff6df','#e6d5b0'));ln(g,[-19,-27,-19,-1],'#9b6b40',2);ln(g,[19,-27,19,-1],'#9b6b40',2);roof(g,0,-25,46,24,'#5aa760');rr(g,-5,-17,10,17,5,'#9b6b40');mir(g,()=>{rr(g,9,-18,7,8,1,'#ffe08a','#9b6b40',1);rr(g,8,-9.5,9,3,1,'#8a5b34');bloom(g,rng(4),12.5,-11,4,9,['#c48ae8','#e9ccff'])});if(o.t)for(let i=0;i<6;i++)rr(g,-9+i*3,-22,3,6,1,i%2?'#fff3d8':'#e88aa5')}),o.x,o.y)},
+ bigtree(c,o){dS(c,SP('bt',96,104,48,96,g=>{shadow(g,26,7);qd(g,[-9,2,-5,-12,-7,-36,0,-40,7,-36,5,-12,11,2,0,5,-9,2],lg(g,-9,0,9,0,'#a3744a','#6b472a'));ln(g,[-3,-24,-18,-42],'#86603c',4);ln(g,[3,-26,18,-44],'#86603c',4);const f='#93bd43',P=[[-24,-46,15],[24,-46,15],[0,-42,16],[-14,-62,16],[14,-62,16],[0,-77,14],[-30,-58,10],[30,-58,10]];P.forEach(p=>ball(g,p[0],p[1]+2.5,p[2]+1,sh(f,-.3)));P.forEach(p=>ball(g,p[0],p[1],p[2],f));const R=rng(8);for(let i=0;i<60;i++){const a=R()*TAU,q=R()*32;el(g,cs(a)*q,-59+sn(a)*q*.75,2.2,1.4,sh(f,R()>.4?.35:-.15)+'99')}}),o.x,o.y);
+  for(const [a,b]of[[-25,12],[-9,18],[13,15],[28,10]]){const x=o.x+a+sn(T*1.3+a)*1.2,y=o.y-36+b;ln(c,[o.x+a,y-13,x,y],'#6b472a',.7);glow(c,x,y+3,12,'#ffcf66',.7);rr(c,x-2.6,y,5.2,6.5,2,'#ffe9a0','#b8742c',.8)}},
+ tower(c,o){for(let i=0;i<4;i++){const a=T*.5+i*1.57;el(c,o.x+cs(a)*24,o.y-100+sn(a)*6,20,6,'rgba(98,50,140,.45)')}
+  dS(c,SP('tw',92,122,46,116,g=>{el(g,0,0,38,6,'#0d071a66');const k='#463a66',t=(x,w,h)=>{rr(g,x-w/2,-h,w,h,1,lg(g,x-w/2,0,x+w/2,0,sh(k,.2),k,sh(k,-.45)));pg(g,[x-w/2-3,-h+1,x,-h-w*1.7,x+w/2+3,-h+1],lg(g,x-w/2,0,x+w/2,0,'#6b3fa0','#2c174b'));for(let y=-h+9;y<-8;y+=15)window_2(g,x,y+6)};t(-27,14,42);t(27,14,48);t(-13,15,60);t(14,15,56);t(0,22,78);archPath(g,7,19);g.fillStyle='#150a26';g.fill();g.strokeStyle='#ff66d0';g.lineWidth=1;g.stroke()}),o.x,o.y);
+  glow(c,o.x,o.y-60,40,'#ff5ad0',.22);if(T%3.1<.14)ln(c,[o.x+15,o.y-104,o.x+10,o.y-95,o.x+17,o.y-92,o.x+9,o.y-80],'#f3c6ff',1.5);
+  if(!o.on){c.save();c.globalAlpha=.4+sn(T*2)*.08;c.beginPath();c.ellipse(o.x,o.y-34,43,48,0,0,TAU);c.fillStyle=c.createRadialGradient(o.x,o.y-34,15,o.x,o.y-34,48);c.fillStyle.addColorStop(0,'#a743e800');c.fillStyle.addColorStop(1,'#b65cf5');c.fill();c.strokeStyle='#e3b0ff';c.lineWidth=1.5;c.stroke();c.restore()}},
+ npc(c,o){if(o.d===undefined)o.d=0;drawChar(c,o.x,o.y,o.d,0,0,o.o);if(o.mark&&o.mark())tx(c,'!',o.x,o.y-(o.o.hat==='mage'?46:37)+sn(T*4)*1.5,11,'#ffe04a','center',700,'#57390b')},
+ stone(c,o){const y=o.y-16+sn(T*2)*3;el(c,o.x,o.y,7,2.5,'#0003');glow(c,o.x,y,34,o.cor,.8);for(let i=0;i<6;i++){const a=T+i;glow(c,o.x+cs(a)*17,y+sn(a)*7,3,'#ffffff')}gem(c,o.x,y,9,o.cor)}};
+function window_2(g,x,y){archS(g,x,y,2,7);g.fillStyle='#ff7ad9';g.fill()}
+function archS(g,x,y,w,h){g.beginPath();g.moveTo(x-w,y);g.lineTo(x-w,y-h+w);g.arc(x,y-h+w,w,Math.PI,0);g.lineTo(x+w,y);g.closePath()}
+
+/* ===== MAPAS ===== */
+const VZ=0,GR=1,PT=2,AG=3,LV=4,PO=5;
+const mk=(id,w,h,th)=>({id,w,h,th,t:new Uint8Array(w*h),ob:[],en:[],falls:[],W:w*TS,H:h*TS});
+const at=(m,x,y)=>x<0||y<0||x>=m.w||y>=m.h?VZ:m.t[y*m.w+x];
+const put=(m,x,y,v)=>{x|=0;y|=0;if(x>=0&&y>=0&&x<m.w&&y<m.h)m.t[y*m.w+x]=v};
+function disc(m,X,Y,rx,ry,v,R,n=.1,only){const p=R?[R()*6,R()*6,R()*6]:[0,0,0];for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const dx=(x+.5-X)/rx,dy=(y+.5-Y)/ry,a=Math.atan2(dy,dx),r=1+(R?n*(sn(a*2+p[0])+.7*sn(a*3+p[1])+.5*sn(a*5+p[2])):0);if(dx*dx+dy*dy<r*r&&(only===undefined||at(m,x,y)===only))put(m,x,y,v)}}
+function road(m,p){for(let i=0;i<p.length-2;i+=2){const x0=p[i],y0=p[i+1],x1=p[i+2],y1=p[i+3],n=Math.max(1,Math.ceil(hyp(x1-x0,y1-y0)*3));for(let k=0;k<=n;k++){const x=lerp(x0,x1,k/n),y=lerp(y0,y1,k/n);for(const a of[-1,0])for(const b of[-1,0]){const u=Math.round(x)+a,v=Math.round(y)+b,q=at(m,u,v);put(m,u,v,q===VZ||q===AG||q===PO?PO:PT)}}}}
+const smooth=m=>{for(let k=0;k<3;k++)for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const n=[at(m,x-1,y),at(m,x+1,y),at(m,x,y-1),at(m,x,y+1)].filter(v=>v).length;if(at(m,x,y)&&n<2)put(m,x,y,VZ);else if(!at(m,x,y)&&n>2)put(m,x,y,GR)}};
+const add=(m,k,x,y,o={})=>{const q={k,x:x*TS,y:y*TS,...o};m.ob.push(q);return q};
+function freeAt(m,x,y,r,tr=0){const X=x/TS|0,Y=y/TS|0;for(let b=-tr;b<=tr;b++)for(let a=-tr;a<=tr;a++)if(at(m,X+a,Y+b)!==GR)return false;for(const o of m.ob)if(hyp(o.x-x,o.y-y)<r+(o.r||0))return false;return true}
+function scatter(m,R,n,r,tr,f){for(let i=0,k=0;i<n&&k<n*30;k++){const x=R()*m.W,y=R()*m.H;if(freeAt(m,x,y,r,tr)){f(x/TS,y/TS);i++}}}
+const TREE=[[0,-2,5,3]],SM=[[0,-3,6,3.5]];
+function addFalls(m,R,n){const c=[];for(let y=3;y<m.h-3;y++)for(let x=2;x<m.w-2;x++)if(at(m,x,y)===GR&&!at(m,x,y+1)&&!at(m,x,y+2)&&!at(m,x,y+3)&&at(m,x-1,y)===GR&&at(m,x+1,y)===GR)c.push([x,y]);for(let i=0;i<n&&c.length;i++){const p=c.splice(R()*c.length|0,1)[0];if(m.falls.every(f=>Math.abs(f.x-p[0]*TS)>60))m.falls.push({x:p[0]*TS+8,y:p[1]*TS+15,h:60+R()*30})}}
+
+/* chão pré-desenhado */
+function blob(g,m,f,r=6,n=0){g.beginPath();for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const X=x*TS,Y=y*TS,u=f(at(m,x,y-1)),d=f(at(m,x,y+1)),l=f(at(m,x-1,y)),q=f(at(m,x+1,y));
+ if(f(at(m,x,y)))rp(g,X+(l?0:n),Y+(u?0:n),TS-(l?0:n)-(q?0:n),TS-(u?0:n)-(d?0:n),u||l?0:r,u||q?0:r,d||q?0:r,d||l?0:r);
+ else{const k=(a,b,s,t)=>{g.moveTo(a,b);g.lineTo(a+s,b);g.quadraticCurveTo(a,b,a,b+t);g.closePath()};if(u&&l&&f(at(m,x-1,y-1)))k(X,Y,r,r);if(u&&q&&f(at(m,x+1,y-1)))k(X+TS,Y,-r,r);if(d&&l&&f(at(m,x-1,y+1)))k(X,Y+TS,r,-r);if(d&&q&&f(at(m,x+1,y+1)))k(X+TS,Y+TS,-r,-r)}}}
+function cobble(g,x,y,R,k){const p=R()>.5?[[0,0,9,8],[9,0,7,8],[0,8,7,8],[7,8,9,8]]:[[0,0,7,8],[7,0,9,8],[0,8,9,8],[9,8,7,8]];for(const q of p){const f=sh(k,R()*.24-.1);rr(g,x+q[0]+.6,y+q[1]+.6,q[2]-1.2,q[3]-1.2,2.8,f);rr(g,x+q[0]+1.4,y+q[1]+1.2,q[2]-3.4,1.3,.7,sh(f,.4)+'99')}}
+function ground(m,R){const C=document.createElement('canvas');C.width=m.W*S;C.height=m.H*S;const g=C.getContext('2d');g.scale(S,S);const land=v=>v&&v!==PO,k=m.th.g,rk=m.th.rocha;
+ g.save();g.translate(9,58);g.globalAlpha=.11;blob(g,m,land,8);g.fillStyle='#0c1a3c';g.fill();g.restore();
+ const dep=x=>24+9*sn(x*.06+1)+6*sn(x*.17+2)+4*sn(x*.43);
+ for(let x=0;x<m.w;x++)for(let y=0;y<m.h;y++)if(land(at(m,x,y))&&!land(at(m,x,y+1))){const X=x*TS,Y=y*TS+TS,a=land(at(m,x-1,y))?0:2.5,b=land(at(m,x+1,y))?16:13.5,p=[X+a,Y-9];for(let i=0;i<=4;i++){const u=X+lerp(a,b,i/4);p.push(u,Y+dep(u)*((a&&i===0)||(b<16&&i===4)?.62:1))}p.push(X+b,Y-9);pg(g,p,lg(g,0,Y-6,0,Y+36,sh(rk,.18),rk,sh(rk,-.48)));
+  for(const s of[7,14,22,30]){const q=[];for(let i=0;i<=4;i++){const u=X+lerp(a,b,i/4),v=s+2*sn(u*.2+s);if(v<dep(u)-2)q.push(u,Y+v)}if(q.length>3)ln(g,q,s%2?sh(rk,-.4)+'88':sh(rk,.3)+'66',1)}
+  ln(g,[X+3+R()*9,Y+3,X+3+R()*9,Y+10+R()*9],sh(rk,-.45)+'99',.8);
+  if(!m.arena){for(let i=0;i<3;i++)el(g,X+2+i*6,Y,3.4,2+R()*3.4,sh(k,-.28));if(R()<.4){const u=X+3+R()*10,h=12+R()*20;qd(g,[u,Y,u+3,Y+h/2,u-1,Y+h],null,'#4d8a3c',1.1);for(let i=3;i<h;i+=4)el(g,u+(i%8?2:-1),Y+i,1.7,1.1,'#6cab4c')}}}
+ blob(g,m,land,8);g.fillStyle=sh(k,.42);g.fill();g.save();blob(g,m,land,7,1.7);g.fillStyle=k;g.fill();g.clip();
+ for(let i=0;i<m.w*m.h/7;i++)el(g,R()*m.W,R()*m.H,8+R()*22,5+R()*13,sh(k,R()>.5?.16:-.12)+'55');
+ if(!m.arena)for(let i=0;i<m.w*m.h*1.1;i++){const x=R()*m.W,y=R()*m.H,f=sh(k,R()>.5?.35:-.26);ln(g,[x,y,x-1.6,y-2.6],f,.8);ln(g,[x,y,x,y-3.5],f,.8);ln(g,[x,y,x+1.7,y-2.4],f,.8)}
+ g.restore();
+ if(m.flores)for(let i=0;i<m.flores;i++){const x=R()*m.W,y=R()*m.H;if(at(m,x/TS|0,y/TS|0)===GR){const f=['#fff','#ffe27a','#d7a0f5','#ffb3cf'][R()*4|0];for(let j=0;j<5;j++)el(g,x+cs(j*1.26)*1.5,y+sn(j*1.26)*1.5,1,1,f);el(g,x,y,.9,.9,'#f5a623')}}
+ const pk=m.piso||'#e3d6bb';blob(g,m,v=>v===PT,5);g.fillStyle=sh(pk,-.36);g.fill();g.save();g.clip();for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(at(m,x,y)===PT)cobble(g,x*TS,y*TS,R,pk);g.restore();
+ for(const [v,e,f]of[[AG,'#eafffb','#3c9fdc'],[LV,'#8a3a22','#ff7a21']]){if(!m.t.includes(v))continue;blob(g,m,z=>z===v,6.5);g.strokeStyle=e;g.lineWidth=4;g.stroke();g.fillStyle=sh(f,v===AG?.4:.5);g.fill();g.save();blob(g,m,z=>z===v,5.5,2);g.fillStyle=f;g.fill();g.clip();for(let i=0;i<m.w*m.h/4;i++)el(g,R()*m.W,R()*m.H,6+R()*14,3+R()*7,sh(f,R()>.5?.2:-.16)+'66');g.restore()}
+ const run=(x,y,a,b)=>{let n=0;for(const s of[1,-1])for(let i=s>0?0:1;at(m,x+a*i*s,y+b*i*s)===PO;i++)n++;return n};
+ for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(at(m,x,y)===PO){const X=x*TS,Y=y*TS,h=run(x,y,1,0)>=run(x,y,0,1);for(let i=0;i<4;i++){const f=sh('#b5814c',R()*.2-.1);h?rr(g,X+i*4,Y+1,3.6,14,.8,f,'#70492a',.4):rr(g,X+1,Y+i*4,14,3.6,.8,f,'#70492a',.4)}for(const s of[-1,1]){if(at(m,x+(h?0:s),y+(h?s:0))!==PO&&!land(at(m,x+(h?0:s),y+(h?s:0)))){h?(ln(g,[X,Y+8+s*7.4,X+16,Y+8+s*7.4],'#6b4526',1.8),rr(g,X+6,Y+4+s*7.4,3,7,1,'#8a5b34')):(ln(g,[X+8+s*7.4,Y,X+8+s*7.4,Y+16],'#6b4526',1.8),rr(g,X+6.5+s*7.4,Y+4,3,7,1,'#8a5b34'))}}}
+ m.deco&&m.deco(g);m.g=C}
+
+/* --- Academia --- */
+function mapaAcademia(){const R=rng(77),m=mk('acad',40,34,TEMA_ACAD);m.nome='Academia de Aetheria';m.musica='calma';m.flores=170;
+ disc(m,20,19,16.5,11.5,GR,R,.035);disc(m,31,5,5.2,3.3,GR,R,.05);smooth(m);
+ const c=[20,17];road(m,[20,17,20,11]);road(m,[20,17,33,17]);road(m,[20,17,28,17,28,22,30,22]);road(m,[20,17,20,27]);road(m,[20,17,13,17,13,22,10,22]);road(m,[20,17,6,17]);road(m,[10,17,10,13]);road(m,[14,17,14,13]);road(m,[26,17,26,9,31,9,31,6]);
+ disc(m,20,17,5,4.6,PT);
+ m.deco=g=>{g.save();g.translate(c[0]*TS,c[1]*TS);el(g,0,0,84,78,sh('#e3d6bb',-.36));g.save();g.beginPath();g.ellipse(0,0,83,77,0,0,TAU);g.clip();for(let y=-5;y<5;y++)for(let x=-6;x<6;x++)cobble(g,x*TS,y*TS,R,'#e3d6bb');g.restore();for(const [r,w,k]of[[74,3,'#d0a654'],[58,1.6,'#b89a6a'],[44,2.4,'#d0a654']]){g.beginPath();g.ellipse(0,0,r,r*.92,0,0,TAU);g.strokeStyle=k;g.lineWidth=w;g.stroke()}for(let i=0;i<16;i++){const a=i*TAU/16;pg(g,[cs(a)*57,sn(a)*52.5,cs(a+.06)*51,sn(a+.06)*47,cs(a)*45,sn(a)*41.5,cs(a-.06)*51,sn(a-.06)*47],i%2?'#4fb3b0':'#e3b144')}g.restore()};
+ add(m,'fountain',20,17.4,{sol:[[0,-4,31,10]],r:30});
+ add(m,'observatory',20,10.8,{sol:[[0,-18,67,18]],r:60});
+ add(m,'npc',20.0,12.2,{nome:'Mestra Elara',cor:'#7fe6d8',o:{skin:'#f3cfae',cloth:'#1f8f92',cape:'#1f8f92',hair:'#f2f2f7',hs:1,hat:'mage',hatc:'#1b7f86',staff:'#7df0ff'},sol:SM,ir:24,r:14,act:falaElara,mark:()=>!P.elara||(P.pedras.length>P.elaraN)});
+ add(m,'shop',9.5,12.9,{sol:[[0,-12,29,12]],r:36});
+ add(m,'npc',10,14.3,{nome:'Mestre Borin',cor:'#ffc27a',o:{skin:'#f0c09a',cloth:'#9a5a32',hair:'#ecebe6',hs:0,beard:'#f4f3ee',glasses:1},sol:SM,ir:24,r:12,act:falaBorin});
+ add(m,'stall',13.6,13.2,{sol:[[0,-6,26,7]],ir:30,r:28,act:()=>falar(null,["Termômetro: mede a temperatura do ar, em °C. Fica num abrigo branco e ventilado, longe do sol direto.","Pluviômetro: mede a chuva em milímetros. 1 mm é igual a 1 litro de água por metro quadrado.","Anemômetro: mede a velocidade do vento. A biruta e o cata-vento mostram a direção.","Barômetro: mede a pressão atmosférica, em hPa. Higrômetro: mede a umidade relativa do ar, em %."].map(t=>['Barraca de instrumentos','#8fe3d2',t]))});
+ const pos=[[33.6,16.6],[30.8,21.8],[20,27.2],[9.2,21.8],[5.6,16.6]];
+ ILHAS.forEach((i,n)=>{const on=n===0||tem(ILHAS[n-1].id)||tem(i.id);add(m,'portal',...pos[n],{cor:i.cor,on,lbl:i.nome,done:tem(i.id),il:i.id,r:26,sol:on?[[-13,-3,4,4],[13,-3,4,4],[0,-12,16,4]]:[[0,-5,17,7]],trig:on?()=>irPara(i.id):null,ir:on?0:28,act:()=>nimbus('Este portal está trancado. Recupere a '+ILHAS[n-1].pedra+' primeiro!',4)})});
+ const ok=P.pedras.length>=5;add(m,'tower',31,5.1,{on:ok,r:40,sol:ok?[[-24,-10,15,10],[24,-10,15,10],[0,-16,30,5]]:[[0,-8,41,12]],trig:ok?()=>irPara('malgron'):null,ir:ok?0:50,act:()=>nimbus('Uma barreira roxa protege a Torre de Malgron. Precisamos das cinco Pedras Elementais!',4.5)});
+ add(m,'chalet',32,13.4,{sol:[[0,-9,21,9]],r:30});add(m,'chalet',25.6,26.4,{t:1,sol:[[0,-9,21,9]],r:30});add(m,'bigtree',15,25.6,{sol:[[0,-3,10,5]],r:26});
+ add(m,'sign',17.4,21.9,{sol:SM,ir:22,r:12,act:()=>falar(null,[['Placa','#e8c48c',CONTROLES()]])});
+ add(m,'npc',24,20.4,{nome:'Aprendiz Tito',cor:'#b5d4ff',o:{skin:'#a36a43',cloth:'#d98b2b',hair:'#2b1d1a',hs:3,glasses:1},sol:SM,ir:24,r:12,act:()=>falar(null,[['Aprendiz Tito','#b5d4ff',pick(CURIOSIDADES)]])});
+ for(const p of[[16.6,11.9],[23.4,11.9],[14.6,19.3],[25.4,19.3],[18.4,25],[21.8,25],[30.5,15.4],[24.6,9.9],[8.4,18.8]])add(m,'lamp',p[0],p[1],{sol:[[0,-1,2,2]],r:6});
+ let n=0;scatter(m,R,26,24,1,(x,y)=>{const l=n++%3===0;add(m,'tree',x,y,{k2:l?'#b88ad8':['#9cbf45','#86b048'][n%2],v:n%3,fl:l,sol:TREE,r:6})});
+ scatter(m,R,24,15,0,(x,y)=>add(m,'bush',x,y,{k2:'#79ad4b',fl:1,sol:[[0,-4,6,4]],r:3,cut:1}));
+ addFalls(m,R,5);ground(m,R);m.ini=[20*TS,20.6*TS];return m}
+
+/* --- Ilhas --- */
+function mapaIlha(i){const R=rng(1000+i.n*37),m=mk(i.id,44,34,i.tema),j=i.jx;m.il=i;m.nome=i.nome;m.sub=i.sub;m.musica=i.musica;m.flores=i.id==='ignis'?0:i.id==='tempestia'?25:90;m.piso={ignis:'#e0b99a',tempestia:'#a9aebb'}[i.id];
+ disc(m,22,17,12.2,10.6,GR,R,.075);disc(m,j,8,4,3,GR);disc(m,22,26,4.4,3,GR);i.ilhotas.forEach(p=>disc(m,p[0],p[1],3.4,3,GR,R,.04));smooth(m);
+ const key=[[22,26],[j,7.5],[22+4,23],...i.tot];
+ const pools=(n,v)=>{for(let k=0,q=0;q<n&&k<600;k++){const x=9+R()*26,y=9+R()*16,r=1.3+R()*1.3;if(key.every(p=>hyp(p[0]-x,p[1]-y)>r+3)&&at(m,x|0,y|0)===GR&&at(m,(x-r-1.6)|0,y|0)&&at(m,(x+r+1.6)|0,y|0)&&at(m,x|0,(y+r+1.6)|0)&&at(m,x|0,(y-r-1.6)|0)){disc(m,x,y,r*1.25,r,v,R,.1,GR);q++}}};
+ if(i.lagos)pools(i.lagos,AG);if(i.lava)pools(i.lava,LV);
+ road(m,[22,26,22,18,j,18,j,8]);for(const [x,y]of i.tot)road(m,[y+1>18?22:j,y+1,x,y+1]);
+ add(m,'portal',22,25.4,{cor:'#d9ecff',on:true,lbl:'Academia',r:30,sol:[[-13,-3,4,4],[13,-3,4,4],[0,-12,16,4]],trig:()=>irPara('acad',i.id)});
+ for(const s of[-2.4,2.4])add(m,'lamp',22+s,26.2,{sol:[[0,-1,2,2]],r:6});
+ const st=P.totens[i.id],N=()=>st.filter(x=>x).length;
+ add(m,'npc',25.6,23.6,{nome:i.npc.nome,cor:i.npc.cor,o:i.npc.o,sol:SM,ir:24,r:14,mark:()=>!P.falou[i.id],act:()=>{falar(null,(tem(i.id)?[i.depois]:i.falas).map(t=>[i.npc.nome,i.npc.cor,t]));P.falou[i.id]=1}});
+ const gt=add(m,'gate',j,7.6,{cor:i.cor,n:N(),on:N()>2,il:i.id,r:34});const setG=()=>{gt.n=N();gt.on=gt.n>2;gt.sol=gt.on?[[-19,-4,6,5],[19,-4,6,5],[0,-13,24,5]]:[[0,-5,25,7]];gt.trig=gt.on&&!tem(i.id)?()=>irPara('arena-'+i.id):null;gt.ir=gt.trig?0:32};setG();m.setG=setG;
+ gt.act=()=>{if(tem(i.id))nimbus(i.chefe+' está em paz agora. O portão pode descansar!',3.5);else nimbus('O portão está selado. Ative mais '+(3-N())+(N()===2?' Totem':' Totens')+' do Saber para abri-lo.',4.5)};
+ i.tot.forEach(([x,y],k)=>add(m,'totem',x,y+.2,{cor:i.cor,on:!!st[k],n:k,sol:[[0,-3,11,4]],ir:27,r:24,act(){usarTotem(i,k,this)}}));
+ if(i.placa)add(m,'sign',18.6,24.6,{sol:SM,ir:22,r:12,act:()=>falar(null,[['Placa','#e8c48c',i.placa]])});
+ if(i.id==='aeron')scatter(m,R,3,60,1,(x,y)=>add(m,'mill',x,y,{sol:[[0,-4,12,5]],r:26,sp:.8+R()*.6}));
+ if(i.id==='verdantis'){let f=0;for(let k=0;k<900&&f<4;k++){const x=9+R()*22,y=10+R()*13;let ok=1;for(let b=0;b<3;b++)for(let a=0;a<5;a++)if(!freeAt(m,(x+a*1.3)*TS,(y+b*2)*TS,18,0))ok=0;if(ok){f++;for(let b=0;b<3;b++)for(let a=0;a<5;a++)add(m,'coffee',x+a*1.3,y+b*2,{sol:[[0,-3,6,3]],r:2,caf:1})}}scatter(m,R,4,36,1,(x,y)=>add(m,'rock',x,y,{k2:'#9a9a9f',big:1,sol:[[0,-5,20,7]],r:20}))}
+ if(i.id==='ignis')scatter(m,R,7,24,0,(x,y)=>add(m,'fire',x,y,{sol:[[0,-3,7,4]],r:6}));
+ const t=i.tema.arv;let n=0;scatter(m,R,i.id==='ignis'?18:26,i.id==='tempestia'?20:23,0,(x,y)=>{n++;if(i.id==='ignis')add(m,'cactus',x,y,{sol:[[0,-2,4,3]],r:5});else if(i.id==='tempestia')add(m,'pine',x,y,{k2:n%2?t:sh(t,.12),sol:TREE,r:5});else add(m,'tree',x,y,{k2:n%2?t:sh(t,.16),v:n%3,sol:TREE,r:6})});
+ scatter(m,R,12,16,0,(x,y)=>add(m,'rock',x,y,{k2:{ignis:'#b5604a',tempestia:'#78808f'}[i.id]||'#a6a49b',sol:[[0,-4,9,5]],r:5}));
+ scatter(m,R,24,15,0,(x,y)=>add(m,'bush',x,y,{k2:i.id==='ignis'?'#b0a04a':sh(t,.1),sol:[[0,-4,6,4]],r:3,cut:1}));
+ const spots=[];for(let k=0;k<3000&&spots.length<CFG.inimigosPorIlha;k++){const x=R()*m.W,y=R()*m.H,v=at(m,x/TS|0,y/TS|0);if((v===GR||v===PT)&&hyp(x-22*TS,y-26*TS)>105&&hyp(x-gt.x,y-gt.y)>50&&spots.every(s=>hyp(s[0]-x,s[1]-y)>48)&&!bate(m,x,y,7,5)){spots.push([x,y]);m.en.push(novoInimigo(i.inimigos[spots.length%i.inimigos.length],x,y))}}
+ if(i.id==='verdantis')m.mist=[[29,8],[26,11],[32,11]];
+ addFalls(m,R,5);ground(m,R);m.ini=[22*TS,27*TS];m.portao=[j*TS,9.3*TS];return m}
+
+/* --- Arenas --- */
+function mapaArena(id){const f=id==='malgron',i=IL[id],m=mk('arena-'+id,24,19,f?TEMA_MAL:i.tema);m.arena=1;m.il=i;m.nome=f?'Torre de Malgron':'Arena de '+i.chefe;m.musica='chefe';const cor=f?'#c66bff':i.cor,p=f?'#6f5f94':{aeron:'#cfe0c9',aquaria:'#b5d8de',ignis:'#e0b48f',tempestia:'#a5aac2',verdantis:'#cbd2a8'}[id];
+ for(let y=2;y<16;y++)for(let x=2;x<22;x++)if(!((x<4||x>19)&&(y<4||y>13)&&Math.min(Math.abs(x-2),Math.abs(x-21))+Math.min(Math.abs(y-2),Math.abs(y-15))<2))put(m,x,y,GR);m.th={...m.th,g:p,rocha:f?'#3d3154':m.th.rocha};
+ m.deco=g=>{g.save();blob(g,m,v=>v===GR,7);g.clip();for(let y=2;y<16;y++)for(let x=2;x<22;x++){rr(g,x*TS+.5,y*TS+.5,15,15,2,sh(p,((x+y)%2?.07:-.07)),sh(p,-.22),.6)}g.restore();g.save();g.translate(192,138);for(const [r,w]of[[58,3],[50,1],[26,2]]){g.beginPath();g.arc(0,0,r,0,TAU);g.strokeStyle=sh(cor,-.25)+'cc';g.lineWidth=w;g.stroke()}for(let k=0;k<8;k++){g.rotate(TAU/8);pg(g,[0,-48,6,-28,0,-20,-6,-28],cor+(k%2?'88':'cc'),sh(cor,-.35),.6)}gem(g,0,0,11,cor);g.restore()};
+ for(const q of[[6,6],[18,6],[6,13],[18,13]])add(m,'pillar',q[0],q[1],{k2:f?'#594683':sh(p,-.12),sol:[[0,-3,8,5]],r:10});
+ const pd=m.ped=add(m,'pedestal',12,14.1,{cd:0,cm:1,sol:[[0,-4,10,5]],ir:26,act:usarCristal});
+ m.boss={id,nome:f?'Malgron':i.chefeT,x:192,y:92,hp:f?CFG.vidaMalgron:CFG.vidaGuardiao,max:f?CFG.vidaMalgron:CFG.vidaGuardiao,open:0,atk:3,inv:0,tx:192,ty:92,mv:0,dash:0,q:[],n:0,tp:0,hit:0,cor};
+ ground(m,rng(5));m.ini=[192,245];return m}
+
+/* ===== ESTADO DO JOGO ===== */
+let P=null,J=null,M=null,modo='titulo',cam={x:0,y:0},fade=null,flash=0,shake=0,faixa=null,comecou=false;
+let parts=[],proj=[],drops=[],marks=[],timers=[],NB={x:0,y:0,msg:'',t:0};
+const keys={},joy={x:0,y:0};
+const novoP=(nome='',cls='guerreiro',look={r:0,c:1,e:0,p:1})=>{const max=cls==='guerreiro'?4:3;return{nome:nome||'Aventureiro',cls,look,max,hp:max*2,cr:0,pedras:[],totens:Object.fromEntries(ILHAS.map(i=>[i.id,[0,0,0]])),falou:{},visto:{},conq:{},ok:0,err:0,compras:0,elara:0,elaraN:0,venceu:false,deck:{}}};
+P=novoP();
+const tem=id=>P.pedras.includes(id);
+const visual=(p=P)=>{const l=p.look,o={skin:PELES[l.p],cloth:ROUPAS[l.r],hair:CABELOS[l.c],hs:l.e};return p.cls==='mago'?{...o,hat:'mage',cape:'#7b4cc4'}:p.cls==='explorador'?{...o,hat:'explorer',pack:1}:p.cls==='cientista'?{...o,hat:'goggles',coat:1}:{...o,hat:'band',shield:1}};
+const ocupado=()=>modo!=='jogo'||fade||!$('dlg').hidden||!$('modal').hidden;
+const depois=(t,f)=>timers.push({t,f});
+function nimbus(s,t=3.5){NB.msg=s;NB.t=t}
+function conq(id){if(P.conq[id])return;P.conq[id]=1;const c=CONQ[id];depois(.6,()=>{toast('Conquista: '+c[0],c[1]);Som.fx('conquista')})}
+function acertou(ok){ok?P.ok++:P.err++;if(P.ok>=15)conq('investigador')}
+
+/* --- colisão e movimento --- */
+function bate(m,x,y,hw,hh,foe){for(const [a,b]of[[-hw,-hh],[hw,-hh],[-hw,hh],[hw,hh]]){const v=at(m,Math.floor((x+a)/TS),Math.floor((y+b)/TS));if(v===VZ||v===AG||(foe&&v===LV))return true}
+ for(const o of m.ob)if(o.sol&&Math.abs(o.x-x)<75&&Math.abs(o.y-y)<60)for(const s of o.sol)if(Math.abs(o.x+s[0]-x)<s[2]+hw&&Math.abs(o.y+s[1]-y)<s[3]+hh)return true;return false}
+function anda(e,dx,dy,hw=4,hh=2.5,foe){const n=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/3)||1;let ok=true;for(let i=0;i<n;i++){if(dx&&!bate(M,e.x+dx/n,e.y,hw,hh,foe))e.x+=dx/n;else if(dx)ok=false;if(dy&&!bate(M,e.x,e.y+dy/n,hw,hh,foe))e.y+=dy/n;else if(dy)ok=false}return ok}
+
+/* --- partículas e itens --- */
+function estouro(x,y,k,n=12,v=60){for(let i=0;i<n;i++){const a=rnd(TAU),q=rnd(v*.3,v);parts.push({x,y,vx:cs(a)*q,vy:sn(a)*q-15,t:rnd(.35,.8),m:.8,k,r:rnd(1,2.6)})}}
+function solta(x,y,base=1){const s=P.cls==='explorador'?1.6:1,r=Math.random();if(r<.1)drops.push({k:'h',x,y,t:0});else if(r<(.1+.5*base*s))drops.push({k:Math.random()<.12*s?'p':'c',x,y,t:0})}
+
+/* --- dano, desmaio --- */
+function dano(n,fx,fy){if(J.inv>0||P.hp<=0||ocupado())return;P.hp=Math.max(0,P.hp-n);J.inv=1;shake=.2;const a=Math.atan2(J.y-fy,J.x-fx);J.kx=cs(a)*150;J.ky=sn(a)*150;Som.fx('dano');estouro(J.x,J.y-10,'#ff6b7d',8);if(P.hp<=0)desmaio()}
+function desmaio(){const id=M.id,ar=M.arena;transicao(()=>{P.hp=P.max*2;if(id==='arena-malgron'){entrar(mapaAcademia());J.x=31*TS;J.y=8*TS}else if(ar){entrar(mapaIlha(M.il));[J.x,J.y]=M.portao;J.y+=10}else{[J.x,J.y]=M.ini;proj=[];drops=[]}J.d=0;centra()},()=>falar(null,[['Nimbus','#d7efff','Ai! Você desmaiou... Eu te levei de volta para um lugar seguro. Seus totens e pedras continuam salvos!']]))}
+
+/* --- viagem entre mapas --- */
+function transicao(f,g){if(fade)return;fade={t:0,f,g}}
+function entrar(m){if(M&&M.g){M.g.width=0}M=m;parts=[];proj=[];drops=[];marks=[];timers=[];J.kx=J.ky=0;J.atk=0;J.inv=1;[J.x,J.y]=m.ini;NB.t=0;NB.x=J.x-14;NB.y=J.y-26;faixa={t:3.2,a:m.nome,b:m.sub||''};Som.play(m.musica);centra()}
+function centra(){cam.x=cl(J.x-VW/2,0,M.W-VW);cam.y=cl(J.y-12-VH/2,0,M.H-VH);NB.x=J.x-14;NB.y=J.y-26}
+function irPara(d,de){if(fade)return;Som.fx('portal');transicao(()=>{
+  if(d==='acad'){entrar(mapaAcademia());const p=M.ob.find(o=>o.il===de);if(p){J.x=p.x;J.y=p.y+17}J.d=0}
+  else if(d==='malgron')entrar(mapaArena('malgron'));else if(d.startsWith('arena-'))entrar(mapaArena(d.slice(6)));else entrar(mapaIlha(IL[d]));
+  if(M.arena)J.d=3;centra()},()=>{
+  if(M.arena){const f=M.boss.id==='malgron',b=M.boss;
+   falar(null,f?[['Malgron','#e79bff','Então você reuniu as cinco pedras... Com elas eu controlaria cada nuvem, cada gota e cada raio de Aetheria!'],['Malgron','#e79bff','Conhecimento? Hah! Vamos ver se você entende mesmo o clima!'],['Nimbus','#d7efff','O escudo dele também só cai com conhecimento. Use o Cristal da Sabedoria, lá embaixo!']]
+    :[[b.nome,M.il.cor,M.il.ameaca],['Nimbus','#d7efff','O escudo sombrio bloqueia qualquer golpe! Ative o Cristal da Sabedoria, o pedestal azul, e responda. Se acertar, o escudo cai por alguns segundos: aí é só atacar!']])}
+  else if(M.il&&!P.visto[M.id]){P.visto[M.id]=1;nimbus('Fale com '+M.il.npc.nome+'!',5)}
+ })}
+
+/* --- conversas --- */
+const DIRS=['a leste','a sudeste','ao sul','a sudoeste','a oeste'];
+function falaElara(){const E=['Mestra Elara','#7fe6d8'],n=P.pedras.length;P.elaraN=n;
+ if(!P.elara){P.elara=1;falar(null,[...["Seja bem-vindo à Academia de Aetheria, "+P.nome+"! Eu sou a Mestra Elara.","Malgron rompeu o selo das cinco Pedras Elementais e corrompeu os Guardiões. Sem as pedras, o tempo e o clima de Aetheria enlouqueceram.","Em cada ilha há três Totens do Saber. Responda aos desafios deles e o Portão do Guardião vai se abrir.","Os Guardiões estão envolvidos por um escudo sombrio. Espada nenhuma o atravessa... mas o conhecimento, sim! Na arena, use o Cristal da Sabedoria.","Comece por Aeron, o Reino dos Ventos. O portal fica a leste daqui."].map(t=>[...E,t]),['Nimbus','#d7efff','Oi! Eu sou o Nimbus, uma nuvenzinha do tipo cúmulo. Vou com você! Se precisar, peço dicas nos desafios.']]);return}
+ if(P.venceu)return falar(null,[[...E,'Aetheria está em equilíbrio graças a você, '+P.nome+'. A Ordem dos Guardiões do Clima tem orgulho de ter você conosco!']]);
+ if(n>=5)return falar(null,[[...E,'As cinco pedras estão reunidas! A barreira da Torre de Malgron, ao norte, se desfez. Vá, '+P.nome+'!']]);
+ const i=ILHAS.find(i=>!tem(i.id));falar(null,[[...E,(n?'Você já recuperou '+n+(n>1?' das cinco Pedras Elementais':' das cinco Pedras Elementais')+'. ':'')+'O próximo destino é '+i.nome+', '+i.sub+'. O portal fica '+DIRS[i.n]+' da praça.'],[...E,'Se precisar de ajuda, o Mestre Borin vende itens úteis na oficina.']])}
+function falaBorin(){falar(null,[['Mestre Borin','#ffc27a','Ho ho! Sou o Mestre Borin, inventor de instrumentos meteorológicos. Quer ver o que tenho na oficina?']],abrirLoja)}
+
+/* --- desafios --- */
+const dorQuiz=()=>{P.hp=Math.max(1,P.hp-2);shake=.2};
+function usarTotem(i,k,o){if(o.on)return nimbus('Este totem já está ativado!',2.5);const q=PERGUNTAS[i.id].totens[k];
+ desafio(q,q.totem,i.nome+' · Desafio '+(k+1)+' de 3',ok=>{acertou(ok);J.inv=1.2;if(!ok){dorQuiz();return}
+  P.totens[i.id][k]=1;o.on=true;M.setG();P.cr+=10;estouro(o.x,o.y-25,'#ffe27a',30,90);Som.fx('cristal');conq('aprendiz');const f=3-P.totens[i.id].filter(x=>x).length;
+  if(f)nimbus(f>1?'Faltam '+f+' totens!':'Falta 1 totem!',4);else{shake=.4;Som.fx('porta');falar(null,[['Nimbus','#d7efff','O portão está aberto! Lá dentro está '+i.chefeT+'. Lembre: o escudo sombrio só se quebra com conhecimento. Use o Cristal da Sabedoria!']])}})}
+function proxPergunta(id){let d=P.deck[id];if(!d||!d.length)d=P.deck[id]=embaralha(PERGUNTAS[id].guardiao.map((_,i)=>i));return PERGUNTAS[id].guardiao[d.pop()]}
+const embaralha=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function usarCristal(){const b=M.boss,p=M.ped;if(b.dead)return;if(b.open>0)return nimbus('O escudo caiu! Ataque agora!',2);if(p.cd>0)return nimbus('O cristal está recarregando...',1.5);
+ desafio(proxPergunta(b.id),'Cristal da Sabedoria',b.nome,ok=>{acertou(ok);J.inv=1.4;proj=[];marks=[];b.q=[];
+  if(ok){b.open=b.id==='malgron'?CFG.escudoAbertoMalgron:CFG.escudoAberto;b.atk=2;b.dash=0;Som.fx('quebra');estouro(b.x,b.y,'#c97bff',40,130);shake=.35;nimbus('O escudo caiu! Ataque agora!',3)}
+  else{dorQuiz();b.hp=Math.min(b.max,b.hp+1);p.cd=p.cm=CFG.recargaCristal;nimbus('Ele recuperou um pouco de força. Vamos tentar de novo!',3)}})}
+
+/* --- jogador --- */
+const ANG=[Math.PI/2,Math.PI,0,-Math.PI/2];
+function alvo(frente){let b=null,bd=1e9;for(const o of M.ob)if(o.ir&&o.act){const dx=o.x-J.x,dy=o.y-J.y,d=hyp(dx,dy);if(d<o.ir&&d<bd){if(frente&&d>13){const a=ANG[J.d];if((dx*cs(a)+dy*sn(a))/d<.25)continue}b=o;bd=d}}return b}
+function interage(){if(ocupado())return;const o=alvo();if(o){if(o.k==='npc'){const dx=J.x-o.x,dy=J.y-o.y;o.d=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):dy<0?3:0}Som.fx('clique');o.act()}}
+function acao(){if(ocupado())return;if(alvo(true))return interage();if(J.cd>0)return;
+ if(P.cls==='mago'){J.cd=.42;J.cast=.2;const a=ANG[J.d];proj.push({x:J.x+cs(a)*9,y:J.y-8+sn(a)*9,vx:cs(a)*185,vy:sn(a)*185,k:'orbe',am:1,t:.95});Som.fx('orbe')}
+ else{J.cd=.36;J.atk=.24;J.hit=new Set();Som.fx('espada')}}
+function corta(o){M.ob.splice(M.ob.indexOf(o),1);estouro(o.x,o.y-7,o.k2,12,55);Som.fx('corta');solta(o.x,o.y,.7)}
+function fere(e,n,x,y){if(e.inv>0)return;e.hp-=n;e.inv=.3;const a=Math.atan2(e.y-y,e.x-x);e.kx=cs(a)*170;e.ky=sn(a)*170;Som.fx('acerto');if(e.hp<=0){M.en.splice(M.en.indexOf(e),1);estouro(e.x,e.y-8,{sylph:'#a8f3df',aquon:'#63bfff',ignix:'#ff9b3a',voltrix:'#ffe45c',lodo:'#8a5d36'}[e.k],20,90);Som.fx('derrota');solta(e.x,e.y,1.3)}}
+function fereChefe(n){const b=M.boss;if(b.dead)return;if(b.open<=0){if(b.fa>0)return;b.fa=.3;Som.fx('faisca');estouro((b.x+J.x)/2,(b.y+J.y)/2-5,'#e3b0ff',7,80);if(NB.t<=0)nimbus('O escudo bloqueia tudo! Use o Cristal da Sabedoria.',2.5);return}
+ if(b.inv>0)return;b.hp-=n;b.inv=.85;b.hit=.2;Som.fx('acerto');estouro(b.x,b.y,'#ffe9a0',16,110);shake=.15;const a=Math.atan2(b.y-J.y,b.x-J.x);b.tx=cl(b.x+cs(a)*60,60,324);b.ty=cl(b.y+sn(a)*50,70,190);b.mv=1.2;if(b.hp<=0)morreChefe()}
+function golpe(){const a=ANG[J.d],X=J.x,Y=J.y-7,no=(x,y,r)=>{const dx=x-X,dy=y-Y,d=hyp(dx,dy);return d<25+r&&(d<9||(dx*cs(a)+dy*sn(a))/d>.2)},n=P.cls==='guerreiro'?2:1;
+ for(const e of[...M.en])if(!J.hit.has(e)&&no(e.x,e.y-7-(e.z||0),6)){J.hit.add(e);fere(e,n,J.x,J.y)}
+ for(const o of[...M.ob])if(o.cut&&no(o.x,o.y-5,4))corta(o);
+ for(const p of proj)if(!p.am&&no(p.x,p.y,5)){p.am=1;p.vx*=-1.3;p.vy*=-1.3;p.t=1.5;Som.fx('faisca')}
+ if(M.boss&&!J.hit.has(M.boss)&&no(M.boss.x,M.boss.y,17)){J.hit.add(M.boss);fereChefe(n)}}
+function upJog(dt){let x=joy.x+(keys.r?1:0)-(keys.l?1:0),y=joy.y+(keys.d?1:0)-(keys.u?1:0),l=hyp(x,y);J.mv=l>.2;if(J.mv){if(l>1){x/=l;y/=l}const v=CFG.velocidade*(P.cls==='explorador'?1.28:1)*(J.atk>0?.45:1);anda(J,x*v*dt,y*v*dt);J.ph+=dt*11*(v/78);if(J.atk<=0){if(Math.abs(x)>Math.abs(y)+.05)J.d=x<0?1:2;else if(Math.abs(y)>Math.abs(x)+.05)J.d=y<0?3:0;else if(J.d===0&&y<0||J.d===3&&y>0)J.d=y<0?3:0;else if(J.d===1&&x>0||J.d===2&&x<0)J.d=x<0?1:2}}
+ if(Math.abs(J.kx)+Math.abs(J.ky)>4){anda(J,J.kx*dt,J.ky*dt);J.kx*=Math.exp(-9*dt);J.ky*=Math.exp(-9*dt)}
+ J.inv-=dt;J.cd-=dt;J.cast-=dt;if(J.atk>0){golpe();J.atk-=dt}
+ if(at(M,J.x/TS|0,J.y/TS|0)===LV)dano(1,J.x-J.kx,J.y+6);
+ for(const o of M.ob)if(o.trig&&Math.abs(o.x-J.x)<(o.tw||9)&&J.y>o.y-9&&J.y<o.y+(o.k==='stone'?14:4)){o.trig();break}}
+
+/* --- inimigos --- */
+const novoInimigo=(k,x,y)=>({k,x,y,ox:x,oy:y,hp:k==='voltrix'||k==='lodo'?3:2,s:Math.random()*9,t:rnd(1,2),st:0,z:0,inv:0,kx:0,ky:0,wa:rnd(TAU)});
+function upInim(e,dt){e.inv-=dt;e.t-=dt;if(Math.abs(e.kx)+Math.abs(e.ky)>5){anda(e,e.kx*dt,e.ky*dt,5,3,1);e.kx*=Math.exp(-9*dt);e.ky*=Math.exp(-9*dt)}
+ const dx=J.x-e.x,dy=J.y-e.y,d=hyp(dx,dy)||1,a=Math.atan2(dy,dx),ve=d<105,mv=(q,v)=>anda(e,cs(q)*v*dt,sn(q)*v*dt,5,3,1);if(d>260)return;
+ const vaga=()=>{if(Math.random()<dt*.6)e.wa=hyp(e.ox-e.x,e.oy-e.y)>50?Math.atan2(e.oy-e.y,e.ox-e.x):rnd(TAU);if(!mv(e.wa,12))e.wa+=2};
+ if(e.k==='sylph')ve?mv(a+sn(T*4+e.s)*1.1,40):vaga();
+ else if(e.k==='lodo')ve?mv(a,21):vaga();
+ else if(e.k==='aquon'){if(e.st){e.z=Math.max(0,sn((1-e.t/.5)*Math.PI)*13);mv(e.wa,ve?82:40);if(e.t<=0){e.st=0;e.z=0;e.t=rnd(.7,1.2)}}else if(e.t<=0){e.st=1;e.t=.5;e.wa=ve?a:rnd(TAU)}}
+ else if(e.k==='ignix'){if(!ve)vaga();else if(e.t>.7)mv(d<55?a+Math.PI:a+1.2,20);if(ve&&e.t<=0){e.t=2.5;tiro(e.x,e.y-9,a,88,'fogo')}if(!ve&&e.t<0)e.t=.8}
+ else if(e.k==='voltrix'){if(e.st===0){ve?mv(a,24):vaga();if(ve&&d<92&&e.t<=0){e.st=1;e.t=.65}}else if(e.st===1){if(e.t<=0){e.st=2;e.t=.42;e.wa=a}}else{if(!mv(e.wa,205))e.t=0;if(Math.random()<.5)parts.push({x:e.x,y:e.y-8,vx:0,vy:0,t:.3,m:.3,k:'#ffe45c',r:3});if(e.t<=0){e.st=0;e.t=1.7}}}
+ if(d<12&&e.z<7&&e.inv<0)dano(1,e.x,e.y)}
+function tiro(x,y,a,v,k){proj.push({x,y,vx:cs(a)*v,vy:sn(a)*v,k,t:3.6})}
+
+/* --- chefes --- */
+const ATQ={
+ aeron(b,a){for(const q of[-.34,0,.34])tiro(b.x,b.y,a+q,100,'vento')},
+ aquaria(b){const o=rnd(1);for(let i=0;i<8;i++)tiro(b.x,b.y,o+i*TAU/8,74,'gota')},
+ ignis(b){for(let i=0;i<3;i++)b.q.push({t:i*.28,f(){tiro(b.x,b.y,Math.atan2(J.y-7-b.y,J.x-b.x),115,'fogo')}})},
+ tempestia(b,a){marks.push({x:J.x,y:J.y,t:.9},{x:cl(J.x+rnd(-70,70),50,334),y:cl(J.y+rnd(-60,60),50,240),t:.9});for(const q of[-.6,0,.6])tiro(b.x,b.y,a+q,64,'faisca')},
+ verdantis(b,a){b.dash=.75;b.da=a;b.q.push({t:.8,f(){for(let i=0;i<7;i++)tiro(b.x,b.y,i*TAU/7,78,'folha')}})}};
+function upChefe(b,dt){if(b.dead)return;b.inv-=dt;b.hit-=dt;b.fa=(b.fa||0)-dt;M.ped.cd=Math.max(0,M.ped.cd-dt);const f=b.id==='malgron',ab=b.open>0;if(ab){b.open-=dt;if(b.open<=0){b.atk=1.4;nimbus('O escudo voltou! Use o cristal de novo.',2.5);Som.fx('porta')}}
+ for(const q of[...b.q]){q.t-=dt;if(q.t<=0){b.q.splice(b.q.indexOf(q),1);q.f()}}
+ const a=Math.atan2(J.y-7-b.y,J.x-b.x);
+ if(b.dash>0){b.dash-=dt;b.x=cl(b.x+cs(b.da)*165*dt,55,329);b.y=cl(b.y+sn(b.da)*165*dt,62,200)}
+ else{b.mv-=dt;const dx=b.tx-b.x,dy=b.ty-b.y,d=hyp(dx,dy);if(d<4||b.mv<=0){b.mv=3;b.tx=rnd(75,309);b.ty=rnd(70,150)}else{const v=b.inv>.4?75:ab?17:f?46:38;b.x+=dx/d*v*dt;b.y+=dy/d*v*dt}}
+ if(f&&!ab){b.tp-=dt;if(b.tp<=0){b.tp=5.5;if(b.n){estouro(b.x,b.y,'#b65cf5',22,90);let k=0;do{b.x=rnd(70,314);b.y=rnd(70,160)}while(hyp(b.x-J.x,b.y-J.y)<75&&k++<20);b.tx=b.x;b.ty=b.y;estouro(b.x,b.y,'#ff6bd6',22,90);Som.fx('portal')}}}
+ b.atk-=dt*(ab?.45:1);if(b.atk<=0){b.atk=f?2.1:2.6;ATQ[f?ILHAS[b.n%5].id:b.id](b,a);b.n++;Som.fx('orbe')}
+ if(hyp(J.x-b.x,J.y-7-b.y)<22)dano(2,b.x,b.y+7)}
+function morreChefe(){const b=M.boss;b.dead=1;b.q=[];proj=[];marks=[];J.inv=99;Som.play(null);Som.fx('vitoria');for(let i=0;i<5;i++)depois(i*.18,()=>estouro(b.x+rnd(-15,15),b.y+rnd(-15,15),pick(['#ffffff','#ffe27a',b.cor]),26,130));
+ if(b.id==='malgron'){depois(1.8,()=>falar(null,[['Malgron','#e79bff','Impossível... a ciência... é mais forte que a minha magia...'],['Nimbus','#d7efff','Conseguimos, '+P.nome+'! As cinco pedras estão brilhando juntas!'],['Mestra Elara','#7fe6d8','Você restaurou o equilíbrio de Aetheria. Bem-vindo à Ordem dos Guardiões do Clima!']],()=>{P.venceu=true;conq('guardiao');P.hp=P.max*2;iniciarCena()}));return}
+ const i=M.il;depois(1.6,()=>{const s=add(M,'stone',cl(b.x,70,314)/TS,cl(b.y+14,80,190)/TS,{cor:i.cor,tw:13,r:0});nimbus('A '+i.pedra+'! Vá pegá-la!',5);s.trig=()=>{M.ob.splice(M.ob.indexOf(s),1);Som.fx('conquista');estouro(s.x,s.y-15,i.cor,40,110);P.pedras.push(i.id);P.cr+=25;P.hp=P.max*2;if(P.pedras.length>=2)conq('explorador');
+  falar(null,[[i.chefe,i.cor,i.puro],['Nimbus','#d7efff','Você recuperou a '+i.pedra+' e ganhou 25 cristais!']],()=>{Som.fx('portal');transicao(()=>{entrar(mapaAcademia());const p=M.ob.find(o=>o.il===i.id);J.x=p.x;J.y=p.y+17;J.d=0;centra()},()=>{const n=ILHAS[i.n+1];nimbus(n?'O portal de '+n.nome+' se abriu, '+DIRS[n.n]+' da praça!':'As cinco pedras estão reunidas! Fale com a Mestra Elara.',6)})})}})}
+
+/* --- atualização geral --- */
+function update(dt){T+=dt;
+ if(fade){fade.t+=dt*2.2;if(!fade.ok&&fade.t>=1){fade.ok=1;fade.f()}if(fade.t>=2){const g=fade.g;fade=null;g&&g()}}
+ flash=Math.max(0,flash-dt*1.6);shake=Math.max(0,shake-dt);if(faixa&&modo==='jogo'&&!fade&&(faixa.t-=dt)<0)faixa=null;digita(dt);
+ if(modo==='cena'){upCena(dt);return}
+ if(modo==='titulo'){if(M){cam.x=(M.W-VW)*(.5+.42*sn(T*.07));cam.y=(M.H-VH)*(.42+.36*cs(T*.053))}return}
+ if(modo!=='jogo')return;
+ for(const p of parts){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy=p.vy*.96+40*dt}parts=parts.filter(p=>p.t>0);
+ if(ocupado())return;
+ for(const t of[...timers]){t.t-=dt;if(t.t<=0){timers.splice(timers.indexOf(t),1);t.f()}}if(ocupado())return;
+ upJog(dt);if(ocupado())return;for(const e of[...M.en]){upInim(e,dt);if(ocupado())return}if(M.boss){upChefe(M.boss,dt);if(ocupado())return}
+ for(const p of proj){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.am){for(const e of[...M.en])if(hyp(e.x-p.x,e.y-8-p.y)<12){fere(e,1,p.x-p.vx*.1,p.y-p.vy*.1);p.t=0}for(const o of[...M.ob]){if(o.cut&&hyp(o.x-p.x,o.y-6-p.y)<12){corta(o);p.t=0}else if(o.k==='pillar'&&Math.abs(o.x-p.x)<9&&Math.abs(o.y-9-p.y)<14)p.t=0}const b=M.boss;if(b&&!b.dead&&p.t>0&&hyp(b.x-p.x,b.y-p.y)<22){fereChefe(1);p.t=0}}
+  else{if(hyp(J.x-p.x,J.y-8-p.y)<8){dano(1,p.x-p.vx*.1,p.y-p.vy*.1+8);p.t=0}for(const o of M.ob)if(o.k==='pillar'&&Math.abs(o.x-p.x)<8&&Math.abs(o.y-9-p.y)<12)p.t=0}
+  if(p.t<=0)estouro(p.x,p.y,PCOR[p.k],5,35);if(ocupado())return}proj=proj.filter(p=>p.t>0);
+ for(const m of marks){m.t-=dt;if(m.t<=0&&!m.f){m.f=1;Som.fx('raio');flash=Math.max(flash,.25);shake=.2;estouro(m.x,m.y,'#fff3a0',14,90);if(hyp(J.x-m.x,J.y-m.y)<17)dano(2,m.x,m.y+1);if(ocupado())return}}marks=marks.filter(m=>m.t>-.22);
+ for(const d of drops){d.t+=dt;const q=hyp(J.x-d.x,J.y-d.y);if(q<34&&d.t>.35){d.x+=(J.x-d.x)*dt*6;d.y+=(J.y-d.y)*dt*6}if(q<11&&d.t>.3){d.f=1;if(d.k==='h'){P.hp=Math.min(P.max*2,P.hp+2);Som.fx('coracao')}else{P.cr+=d.k==='p'?5:1;Som.fx('cristal')}}}drops=drops.filter(d=>!d.f&&d.t<14);
+ NB.t-=dt;const tx_=J.x+(J.d===1?15:-15),ty_=J.y-27;NB.x+=(tx_-NB.x)*Math.min(1,dt*4);NB.y+=(ty_-NB.y)*Math.min(1,dt*4);
+ const k=Math.min(1,dt*7);cam.x+=(cl(J.x-VW/2,0,M.W-VW)-cam.x)*k;cam.y+=(cl(J.y-12-VH/2,0,M.H-VH)-cam.y)*k;
+ if(M.th.clima==='tempestade'&&Math.random()<dt*.11){flash=.3;depois(rnd(.4,1),()=>Som.fx('trovao'))}}
+
+/* ===== RENDERIZAÇÃO ===== */
+const PCOR={orbe:'#9fe8ff',vento:'#d5fff0',gota:'#6cc6ff',fogo:'#ff9b3a',faisca:'#ffe45c',folha:'#9be05c'};
+const NV=[0,1,2].map(n=>[[0,0,15],[14,-5,18],[31,-1,15],[-13,4,10],[45,4,10],[16,6,16]].map(p=>[p[0]*(1+n*.2),p[1]*(1-n*.15),p[2]*(1+n*.1)]));
+function nuvem(c,x,y,n,k,a){const s=SP('nv'+n+k,130,64,36,36,g=>{for(const p of NV[n])el(g,p[0],p[1]+3,p[2],p[2]*.85,sh(k,-.12));for(const p of NV[n])ball(g,p[0],p[1],p[2],k,p[2]*.82)});c.globalAlpha=a;dS(c,s,x,y);c.globalAlpha=1}
+function ceu(th,X,Y){cx.fillStyle=lg(cx,0,0,0,VH,th.ceu[0],th.ceu[1]);cx.fillRect(0,0,VW,VH);if(th===TEMA_ACAD){glow(cx,60-X*.03,30,90,'#fff2b0',.7)}if(th===TEMA_MAL)for(let i=0;i<40;i++)el(cx,(i*83-X*.05+999)%VW,(i*47)%VH,.6,.6,'rgba(255,220,255,'+(.4+.3*sn(T*2+i))+')');
+ for(let i=0;i<11;i++){const p=.12+(i%3)*.14,w=VW+170,x=((i*97+T*(3+i%3*2)-X*p)%w+w)%w-110,y=((i*71-Y*p)%330+330)%330-40;nuvem(cx,x,y,i%3,th.nuvem,.35+(i%3)*.22)}
+ if(th===TEMA_ACAD){const x=268-X*.09,y=58-Y*.07;cx.save();cx.globalAlpha=.6;pg(cx,[x-22,y,x+22,y,x+9,y+15,x-3,y+21,x-12,y+12],'#43345f');for(const [a,h]of[[-12,22],[0,38],[11,27]])pg(cx,[x+a-4,y,x+a-4,y-h,x+a,y-h-10,x+a+4,y-h,x+a+4,y],'#3a2b58');for(let i=0;i<3;i++)el(cx,x+cs(T*.6+i*2)*12,y-46+sn(T*.6+i*2)*3,15,4,'#7a48a8aa');if(T%4<.12)ln(cx,[x+4,y-44,x-1,y-35,x+6,y-32,x+1,y-22],'#f6d8ff',1.2);cx.restore()}}
+const VIN=()=>SP('vin',VW,VH,0,0,g=>{const q=g.createRadialGradient(160,120,110,160,120,215);q.addColorStop(0,'#05102c00');q.addColorStop(1,'#05102c88');g.fillStyle=q;g.fillRect(0,0,VW,VH)});
+function queda(f){const c=cx;c.save();c.beginPath();c.moveTo(f.x-6,f.y-4);c.lineTo(f.x+6,f.y-4);c.lineTo(f.x+8,f.y+f.h);c.lineTo(f.x-8,f.y+f.h);c.closePath();c.fillStyle=lg(c,0,f.y-4,0,f.y+f.h,'#d9faff','#7fd0f2cc','#bfeeff00');c.fill();c.clip();for(let i=0;i<9;i++){const y=f.y+((T*55+i*23+f.x)%(f.h+20))-12,q=1-(y-f.y)/f.h;ln(c,[f.x-5+i*1.3,y,f.x-5+i*1.3,y+9],'rgba(255,255,255,'+cl(q*.8,0,.8)+')',1.1)}c.restore();for(let i=0;i<3;i++)el(c,f.x+sn(T*2+i*2)*6,f.y+f.h-6+cs(T*3+i)*2,7,4,'rgba(255,255,255,.14)')}
+function agua(){const x0=cam.x/TS|0,y0=cam.y/TS|0;for(let y=y0;y<y0+17;y++)for(let x=x0;x<x0+22;x++){const v=at(M,x,y),s=x*7.3+y*3.1;if(v===AG&&(x+y)%2===0){const q=sn(T*1.6+s);ln(cx,[x*TS+4+q*2,y*TS+8,x*TS+7+q*2,y*TS+7,x*TS+11+q*2,y*TS+8],'rgba(235,255,255,'+(.35+q*.25)+')',1)}else if(v===LV){const q=(T*.6+s)%1;glow(cx,x*TS+8,y*TS+8,13,'#ffb13a',.3+sn(T*2+s)*.12);if((x*3+y)%3===0)el(cx,x*TS+8+sn(s)*4,y*TS+8,q*3,q*2.2,'rgba(255,240,150,'+(1-q)+')')}}}
+function desJog(){if(J.inv>0&&J.inv<5&&(T*14|0)%2)return;const a=ANG[J.d],o=visual(),esp=()=>{if(J.atk<=0)return;const q=1-J.atk/.24,w=a-1.25+q*2.5,X=J.x,Y=J.y-8;cx.save();cx.beginPath();cx.arc(X,Y,23,a-1.25,w);cx.arc(X,Y,13,w,a-1.25,true);cx.closePath();cx.fillStyle='rgba(255,255,255,'+(.75-q*.4)+')';cx.fill();cx.translate(X,Y);cx.rotate(w);ln(cx,[6,0,9,0],'#7d5530',2.4);ln(cx,[9,-3,9,3],'#ffd65c',1.8);pg(cx,[10,-1.7,22,-1.2,25,0,22,1.2,10,1.7],'#eef6ff','#8fa6c8',.6);cx.restore()};
+ if(J.d===3)esp();drawChar(cx,J.x,J.y,J.d,J.ph,J.mv,o);if(J.d!==3)esp();if(P.cls==='mago'&&J.cast>0)glow(cx,J.x+cs(a)*10,J.y-8+sn(a)*10,13,'#9fe8ff',1)}
+function desChefe(b){if(b.dead)return;el(cx,b.x,b.y+30,24,7,'#0a102a55');cx.save();cx.translate(b.x+(b.hit>0?rnd(-2,2):0),b.y+sn(T*3)*2);if(b.inv>0&&(T*16|0)%2)cx.globalAlpha=.45;BOSS[b.id](cx,b.open>0);cx.restore();
+ if(b.open<=0){const r=39+sn(T*4)*1.5;cx.save();cx.beginPath();cx.arc(b.x,b.y-3,r,0,TAU);const g=cx.createRadialGradient(b.x,b.y-3,r*.45,b.x,b.y-3,r);g.addColorStop(0,'#8a3ee000');g.addColorStop(1,'#9d4df0aa');cx.fillStyle=g;cx.fill();cx.strokeStyle='#dba6ff';cx.lineWidth=1.5;cx.stroke();cx.setLineDash([9,7]);cx.lineDashOffset=-T*18;cx.beginPath();cx.arc(b.x,b.y-3,r-4,0,TAU);cx.strokeStyle='#ffffff77';cx.lineWidth=1;cx.stroke();cx.restore()}}
+function desProj(p){const a=Math.atan2(p.vy,p.vx),k=PCOR[p.k];glow(cx,p.x,p.y,11,k,.8);cx.save();cx.translate(p.x,p.y);cx.rotate(a);if(p.k==='gota')qd(cx,[-7,0,0,-6,4,-3,7,0,4,3,0,6,-7,0],'#8bd8ff');else if(p.k==='folha'){cx.rotate(T*8);qd(cx,[-6,0,0,-6,6,0,0,6,-6,0],'#86cf45');ln(cx,[-5,0,5,0],'#3f7d22',.7)}else if(p.k==='vento'){for(let i=-1;i<2;i++)qd(cx,[-9,i*3,0,i*3-3,5,i*2],null,'#ffffff',1.5)}else if(p.k==='faisca'){for(let i=0;i<4;i++){const q=i*1.57+T*9;ln(cx,[0,0,cs(q)*6,sn(q)*6],'#fff7b5',1.4)}}else{el(cx,-2,0,6,4,k);el(cx,0,0,3.6,3.2,'#fff8df')}cx.restore()}
+function desItem(d){const y=d.y-5-Math.abs(sn(Math.min(d.t*5,Math.PI)))*9+sn(T*4+d.x)*1;if(d.t>11&&(T*8|0)%2)return;el(cx,d.x,d.y,3.5,1.4,'#0003');if(d.k==='h')heart(cx,d.x,y,7,'#ff4d68');else{glow(cx,d.x,y,8,d.k==='p'?'#ff7ac8':'#6fe3ff',.7);gem(cx,d.x,y,d.k==='p'?4.4:3.2,d.k==='p'?'#ff62bd':'#48cdf5')}}
+function clima(k){const c=cx,n=(i,v)=>(sn(i*127.1+v*31.7)*43758.5%1+1)%1;
+ if(k==='vento')for(let i=0;i<9;i++){const x=((n(i,1)*500+T*(120+n(i,2)*90)-cam.x*.6)%470+470)%470-70,y=n(i,3)*VH+sn(T*2+i)*5;qd(c,[x,y,x+20,y-5,x+38,y,x+50,y+3,x+46,y-4],null,'rgba(255,255,255,.4)',1.1)}
+ if(k==='garoa'||k==='tempestade'){const q=k==='garoa'?55:130,l=k==='garoa'?5:11;c.beginPath();for(let i=0;i<q;i++){const v=k==='garoa'?170:370,x=((n(i,1)*400-T*v*.25-cam.x)%360+360)%360-20,y=((n(i,2)*300+T*v-cam.y)%270+270)%270-15;c.moveTo(x,y);c.lineTo(x-l*.25,y+l)}c.strokeStyle=k==='garoa'?'rgba(215,240,255,.5)':'rgba(200,220,255,.45)';c.lineWidth=.8;c.stroke();if(k==='tempestade'){c.fillStyle='rgba(14,20,50,.24)';c.fillRect(0,0,VW,VH)}}
+ if(k==='brasas'){c.fillStyle='rgba(255,120,30,.09)';c.fillRect(0,0,VW,VH);for(let i=0;i<26;i++){const x=((n(i,1)*400+sn(T+i)*12-cam.x)%340+340)%340-10,y=((n(i,2)*300-T*(18+n(i,3)*22)-cam.y)%260+260)%260-10;glow(c,x,y,3.4,'#ffb04a',.5+sn(T*5+i)*.4)}}
+ if(k==='folhas')for(let i=0;i<15;i++){const x=((n(i,1)*400-T*16+sn(T*1.4+i)*14-cam.x)%350+350)%350-15,y=((n(i,2)*300+T*(16+n(i,3)*12)-cam.y)%265+265)%265-12;c.save();c.translate(x,y);c.rotate(T*1.5+i);qd(c,[-3.4,0,0,-3,3.4,0,0,3,-3.4,0],i%3?'#b9dd55':'#e6b64a');c.restore()}
+ if(k==='sombra')for(let i=0;i<22;i++){const x=((n(i,1)*400-cam.x)%340+340)%340-10,y=((n(i,2)*300-T*14-cam.y)%260+260)%260-10;glow(c,x,y,3.5,'#d06bff',.5+sn(T*3+i)*.3)}}
+const ALT={npc:38,totem:50,gate:66,sign:25,stall:66,pedestal:42,portal:70,tower:70};
+function mundo(){const c=cx,X=Math.round(cam.x*S)/S,Y=Math.round(cam.y*S)/S;ceu(M.th,X,Y);c.save();c.translate(-X,-Y);if(shake>0)c.translate(rnd(-1.6,1.6),rnd(-1.6,1.6));
+ c.drawImage(M.g,X*S,Y*S,VW*S,VH*S,X,Y,VW,VH);M.falls.forEach(f=>f.x>X-20&&f.x<X+340&&f.y<Y+260&&f.y+f.h>Y-10&&queda(f));agua();
+ for(const m of marks){if(m.t>0){const q=1-m.t/.9;c.beginPath();c.ellipse(m.x,m.y,16,10,0,0,TAU);c.fillStyle='rgba(255,230,80,'+(.15+q*.35)+')';c.fill();c.strokeStyle='#ffe45c';c.lineWidth=1.4;c.stroke();c.beginPath();c.ellipse(m.x,m.y,16*q,10*q,0,0,TAU);c.stroke()}}
+ const L=[];for(const o of M.ob)if(o.x>X-85&&o.x<X+VW+85&&o.y>Y-8&&o.y<Y+VH+125)L.push([o.y,()=>OBJ[o.k](c,o)]);
+ if(modo==='jogo'){for(const e of M.en)if(e.x>X-20&&e.x<X+340&&e.y>Y-20&&e.y<Y+280)L.push([e.y,()=>{el(c,e.x,e.y,8-e.z*.2,2.6,'#0c183055');c.save();c.translate(e.x,e.y-e.z);if(e.inv>0&&(T*18|0)%2)c.globalAlpha=.35;FOE[e.k](c,e);c.restore()}]);for(const d of drops)L.push([d.y,()=>desItem(d)]);L.push([J.y,desJog]);if(M.boss)L.push([M.boss.y+26,()=>desChefe(M.boss)])}
+ L.sort((a,b)=>a[0]-b[0]);for(const q of L)q[1]();
+ for(const m of marks)if(m.t<=0){const p=[m.x+4,m.y-200];for(let i=1;i<9;i++)p.push(m.x+sn(i*7+m.x)*8,m.y-200+i*22);p.push(m.x,m.y);ln(c,p,'#ffe45c88',6);ln(c,p,'#ffffff',2)}
+ proj.forEach(desProj);for(const p of parts){c.globalAlpha=cl(p.t/p.m*1.4,0,1);el(c,p.x,p.y,p.r,p.r,p.k)}c.globalAlpha=1;
+ if(M.mist)M.mist.forEach(([a,b],i)=>{for(let j=0;j<3;j++)glow(c,a*TS+sn(T*.3+i+j*2)*28,b*TS+j*9,48,'#f4fbff',.34)});
+ if(modo==='jogo'){drawNimbus(c,NB.x,NB.y);const o=!ocupado()&&alvo();if(o&&!(M.boss&&(M.boss.dead||M.boss.open>0))){const y=o.y-ALT[o.k]-(o.k==='npc'&&o.o.hat==='mage'?9:0)-4+sn(T*5)*1.5;if(o.k!=='npc'||!(o.mark&&o.mark())){el(c,o.x,y,6.5,6.5,'#ffd23f');c.strokeStyle='#6d4708';c.lineWidth=1;c.stroke();tx(c,'!',o.x,y+.6,9.5,'#5a3805','center',700)}}}
+ c.restore();clima(M.th.clima);if(flash>0){c.fillStyle='rgba(235,240,255,'+flash+')';c.fillRect(0,0,VW,VH)}dS(c,VIN(),0,0)}
+function hud(){const c=cx,w=P.max*11.5+9;rr(c,6,6,w,17,8.5,'#0d1b45bb','#a9ccff55',.8);for(let i=0;i<P.max;i++){const x=16+i*11.5,y=14.6,v=P.hp-i*2;heart(c,x,y,7.6,'#03081c');heart(c,x,y,6.4,'#3d4a75');if(v>=2)heart(c,x,y,6.4,'#ff4662');else if(v===1){c.save();c.beginPath();c.rect(x-8,y-8,8,16);c.clip();heart(c,x,y,6.4,'#ff4662');c.restore()}if(v>0)el(c,x-2.2,y-2.4,1.2,.9,'#ffffffbb')}
+ const t=''+P.cr;rr(c,9+w,6,23+t.length*5.4,17,8.5,'#0d1b45bb','#a9ccff55',.8);gem(c,19+w,14.6,4,'#48cdf5');tx(c,t,27+w,15,9,'#fff','left');
+ rr(c,VW-72,6,66,17,8.5,'#0d1b45bb','#a9ccff55',.8);ILHAS.forEach((i,n)=>{const x=VW-61+n*11,o=tem(i.id);if(o)glow(c,x,14.6,9,i.cor,.7);gem(c,x,14.8,3.7,o?i.cor:'#46527c')});
+ if(faixa){const q=cl(Math.min(faixa.t*2,(3.2-faixa.t)*3),0,1);c.save();c.globalAlpha=q;c.font='600 13px Fredoka';const a=c.measureText(faixa.a).width;c.font='500 8.5px Fredoka';const W=Math.max(a,c.measureText(faixa.b).width)+34,h=faixa.b?32:22;rr(c,160-W/2,36-(1-q)*8,W,h,11,'#0d1b45d5','#ffd65caa',1);tx(c,faixa.a,160,47-(1-q)*8,13,'#ffe08a');if(faixa.b)tx(c,faixa.b,160,60-(1-q)*8,8.5,'#d5e6ff','center',500);c.restore()}
+ const b=M.boss;if(b&&!b.dead){rr(c,62,VH-31,196,25,10,'#0d0a28d5','#d9a6ff77',.8);tx(c,b.nome,71,VH-23.5,8.5,'#fff','left');tx(c,b.open>0?'ATAQUE! '+Math.ceil(b.open)+'s':'ESCUDO',249,VH-23.5,8.5,b.open>0?'#ffe45c':'#d9a6ff','right');const W=(178-(b.max-1)*2)/b.max;for(let i=0;i<b.max;i++)rr(c,71+i*(W+2),VH-16.5,W,5.5,2,i<b.hp?(b.open>0?'#ff5a6f':'#b065e8'):'#37305a')}
+ if(NB.t>0&&NB.msg){c.font='600 8.6px Nunito, sans-serif';const L=wrap(c,NB.msg,132),W=Math.max(...L.map(s=>c.measureText(s).width))+14,H=L.length*10.5+8,x=cl(NB.x-cam.x-W/2,5,VW-W-5),y=cl(NB.y-cam.y-15-H,faixa?(faixa.b?73:63):27,VH-H-8),ax=cl(NB.x-cam.x,x+9,x+W-9);c.save();c.globalAlpha=cl(NB.t*3,0,1);if(NB.y-cam.y-12>y+H)pg(c,[ax-4,y+H-1,ax+4,y+H-1,ax,y+H+5],'#ffffff');rr(c,x,y,W,H,8,'#fffffff2');c.font='700 8.6px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#22345f';L.forEach((s,i)=>c.fillText(s,x+W/2,y+9.5+i*10.5));c.restore()}}
+function render(){cx.setTransform(S,0,0,S,0,0);cx.globalAlpha=1;if(modo==='cena'||modo==='fim')desCena(modo==='fim'?99:cena.t);else if(M){mundo();if(modo==='jogo')hud()}
+ if(fade){const a=fade.t<1?fade.t:2-fade.t;cx.fillStyle='rgba(7,14,40,'+cl(a,0,1)+')';cx.fillRect(0,0,VW,VH)}}
+
+/* ===== CENA FINAL ANIMADA ===== */
+let cena={t:0,i:0};
+const POSC=[[64,98],[256,98],[62,180],[258,180],[160,144]];
+const LEG=["Aeron: os ventos voltam a soprar em harmonia, levando umidade e frescor.","Aquaria: a chuva volta a cair na medida certa e o ciclo da água se refaz.","Ignis: o calor volta ao normal e as temperaturas se equilibram.","Tempestia: as tormentas se dissipam e o céu se abre.","Verdantis: os cafezais capixabas voltam a florescer."];
+const EVC=[...[0,1,2,3,4].map(i=>[.4+i*.35,()=>Som.fx('cristal')]),[3.2,()=>Som.fx('portal')],[9.9,()=>Som.fx('quebra')],...[0,1,2,3,4].flatMap(i=>[[11+i*2.6,()=>Som.fx('orbe')],[11.6+i*2.6,()=>Som.fx('certo')]]),[25,()=>Som.fx('vitoria')]].sort((a,b)=>a[0]-b[0]);
+function iniciarCena(){cena={t:0,i:0};modo='cena';NB.t=0;$('top').hidden=true;$('touch').hidden=true;Som.play('final')}
+function upCena(dt){cena.t+=dt;while(cena.i<EVC.length&&EVC[cena.i][0]<=cena.t)EVC[cena.i++][1]();if(cena.t>=31)fimCena()}
+function fimCena(){if(modo!=='cena')return;modo='fim';telaFinal()}
+const mix=(a,b,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],k)))+')'};
+const est=(c,a=1)=>{for(let i=0;i<60;i++)el(c,(i*89)%VW,(i*53)%VH,.5+(i%3)*.25,undefined,'rgba(255,245,255,'+a*(.35+.35*sn(T*2+i))+')')};
+const mT=(c,x,y,s=.42,k='#58ab49')=>{c.save();c.translate(x,y);c.scale(s,s);OBJ.tree(c,{x:0,y:0,k2:k,v:0});c.restore()};
+const seca=(c,x,y,s=1)=>{ln(c,[x,y,x,y-11*s],'#5b4636',1.6);ln(c,[x,y-6*s,x-4*s,y-12*s],'#5b4636',1);ln(c,[x,y-7*s,x+4*s,y-13*s],'#5b4636',1)};
+const casa=(c,x,y,k)=>{rr(c,x-6,y-8,12,8,1,'#fff2d8');pg(c,[x-8,y-7,x,y-14,x+8,y-7],k);rr(c,x-1.5,y-5,3,5,.5,'#8a5b34')};
+const nv=(c,x,y,s,k,a)=>{c.save();c.translate(x,y);c.scale(s,s);nuvem(c,-16,0,0,k,a*c.globalAlpha);c.restore()};
+const chuva=(c,n,w,y0,y1,k)=>{for(let i=0;i<n;i++){const x=(i*37%100/50-1)*w,y=y0+((T*70+i*13)%(y1-y0));ln(c,[x,y,x-1,y+4],k,.8)}};
+const grao=(c,g,f)=>{el(c,0,0,43,11,sh(g,-.2));el(c,0,-1.2,43,11,g);for(let i=0;i<9;i++)el(c,cs(i*2.4)*27,-1+sn(i*2.4)*6,6,2,sh(g,f||.12)+'88')};
+const MINI=[
+ {caos(c){grao(c,'#85888a');seca(c,-24,1);seca(c,24,3);seca(c,-8,6,.8);for(let i=0;i<9;i++){const q=i/9;el(c,sn(T*6+i*.7)*4,-3-i*4.6,3+q*15,1.5+q*3,'rgba(200,205,215,'+(.75-q*.25)+')')}for(let i=0;i<7;i++){const a=T*5+i*2;rr(c,cs(a)*(8+i*2)-1,-9-i*5,3,2,.4,'#6b5138')}},
+  ok(c){grao(c,'#8fd160');mT(c,-26,2);mT(c,27,3);c.save();c.translate(2,3);c.scale(.62,.62);OBJ.mill(c,{x:0,y:0,sp:.7});c.restore();for(let i=0;i<3;i++){const x=((T*18+i*35)%100)-50;qd(c,[x,-30+i*7,x+7,-33+i*7,x+14,-30+i*7],null,'#ffffffaa',1)}}},
+ {caos(c){grao(c,'#4a7f96');el(c,0,-1,36,8,'#2d6f9f');seca(c,-22,2);casa(c,16,0,'#7c5a4a');el(c,16,0,10,2.4,'#2d6f9f');nv(c,0,-40,.85,'#4b5570',1);chuva(c,30,26,-34,0,'#b4d5f0')},
+  ok(c){grao(c,'#5fc398');el(c,4,1,17,4.6,'#eafffb');el(c,4,1,15.5,3.8,'#3fa6e0');mT(c,-27,2,.42,'#2f9a78');mT(c,30,1,.36,'#2f9a78');queda({x:4,y:9,h:24});nv(c,0,-40,.7,'#ffffff',1);chuva(c,10,17,-32,-3,'#d6f2ff')}},
+ {caos(c){grao(c,'#7c4a38');pg(c,[-21,0,-6,-27,6,-27,21,0],lg(c,0,-27,0,0,'#55302a','#7c4538'));glow(c,0,-28,18,'#ff5a2a',1);ln(c,[0,-27,2,-17,-3,-8,1,0],'#ff9b3a',2.4);for(let i=0;i<5;i++){const q=(T*.4+i/5)%1;el(c,sn(i*3+q*3)*6,-30-q*28,4+q*8,3+q*6,'rgba(50,35,45,'+(1-q)*.7+')')}for(const x of[-31,-24,25,32]){const f=sn(T*11+x)*1.5;qd(c,[x-4,2,x-4,-5,x,-11-f,x+4,-5,x+4,2],'#f2542d');qd(c,[x-2,2,x-2,-3,x,-6-f,x+2,-3,x+2,2],'#ffc94a')}},
+  ok(c){grao(c,'#d9b469');pg(c,[-21,0,-6,-27,6,-27,21,0],lg(c,0,-27,0,0,'#a5795c','#7db35a','#6aa64a'));el(c,0,-27,6,1.8,'#6d4a3c');for(let i=0;i<4;i++){const q=(T*.2+i/4)%1;el(c,sn(i+q*3)*3,-30-q*17,2+q*4,2+q*3,'rgba(255,255,255,'+(1-q)*.65+')')}mT(c,-29,3,.38);mT(c,29,3,.4)}},
+ {caos(c){grao(c,'#4c5d5e');seca(c,-22,2);seca(c,20,3);for(const p of[[0,-46,1],[-5,-36,.8],[5,-57,.75]])nv(c,p[0],p[1],p[2],'#3a3f5c',1);chuva(c,40,27,-30,2,'#a6bfe2');if(sn(T*5)>.55)ln(c,[4,-31,-3,-19,5,-16,-2,0],'#fff2a0',1.8)},
+  ok(c){grao(c,'#7cb777');casa(c,0,2,'#5b7fc0');mT(c,-24,2,.42,'#3d8a68');mT(c,24,3,.42,'#3d8a68');nv(c,-20,-38,.42,'#ffffff',.95);nv(c,21,-45,.36,'#ffffff',.9)}},
+ {caos(c){grao(c,'#a97d4c',-.15);for(const x of[-30,-16,-2,12,26])ln(c,[x,-6,x+5,-1,x+1,3,x+6,7],'#6b4526',.8);for(let i=0;i<8;i++)el(c,-27+(i%4)*9,-1+(i>3?5:0),3,2.4,'#7b5734');seca(c,18,0,1.2);seca(c,31,2);for(let i=0;i<5;i++){const x=((T*16+i*22)%96)-48;el(c,x,-6-i*2,9,2.6,'rgba(205,165,110,.3)')}},
+  ok(c){grao(c,'#5fb548');qd(c,[6,-2,8,-27,17,-29,27,-26,29,-2],lg(c,6,0,29,0,'#c3c5c9','#8b8f97'));casa(c,0,-2,'#d1483c');mT(c,34,3,.4,'#3b8f3c');for(let i=0;i<8;i++){const x=-32+(i%4)*9,y=1+(i>3?5:0);el(c,x,y-1.5,4,3.4,'#2f7d3b');for(let j=0;j<4;j++)el(c,x+cs(j*1.7+i)*2.3,y-2+sn(j*1.7+i)*1.8,.9,.9,'#fff')}}}];
+function miniIlha(c,i,k){const [x,y]=POSC[i],s=i===4?1.12:1;c.save();c.translate(x,y+sn(T*1.2+i)*1.4);c.scale(s,s);pg(c,[-42,0,-34,10,-24,15,-13,25,-3,30,9,24,20,17,33,11,42,0],lg(c,0,0,0,30,mix('#6d6470','#b79c7c',k),mix('#322c3e','#6b5642',k)));const a=c.globalAlpha;if(k<1)MINI[i].caos(c);c.globalAlpha=a*k;if(k>0)MINI[i].ok(c);c.restore();c.globalAlpha=1}
+function estrela(c,x,y,r){glow(c,x,y,r*3.4,'#fff3b0',1);glow(c,x,y,r*2,'#ffffff',1);c.save();c.translate(x,y);c.rotate(T*.5);const p=[];for(let i=0;i<16;i++){const q=i%2?r*.42:i%4?r*.75:r*1.15;p.push(cs(i*TAU/16)*q,sn(i*TAU/16)*q)}pg(c,p,'#fffdf0');c.restore()}
+function legenda(c,s,a){if(a<=0)return;c.save();c.globalAlpha=cl(a,0,1);c.font='600 9.4px Nunito, sans-serif';const L=wrap(c,s,268),W=Math.max(...L.map(q=>c.measureText(q).width))+22,H=L.length*11.5+8;rr(c,160-W/2,VH-6-H,W,H,9,'#0a1438d9','#a9ccff55',.8);c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.font='700 9.4px Nunito, sans-serif';L.forEach((q,i)=>c.fillText(q,160,VH-6-H+10+i*11.5));c.restore()}
+const clar=(c,k,a)=>{if(a>0){c.globalAlpha=cl(a,0,1);c.fillStyle=k;c.fillRect(0,0,VW,VH);c.globalAlpha=1}};
+function desCena(t){const c=cx;
+ if(t<6){c.fillStyle=lg(c,0,0,0,VH,'#170b2e','#58307a');c.fillRect(0,0,VW,VH);est(c,.8);for(let i=0;i<7;i++)nuvem(c,((i*71+T*7)%430)-60,20+i%4*42,i%3,'#3d2a58',.75);
+  pg(c,[58,200,76,222,160,238,244,222,262,200],'#2b2140');el(c,160,200,102,21,'#4d3f6e');el(c,160,197.5,102,20,'#7a6a9d');for(const r of[80,58,30]){c.beginPath();c.ellipse(160,197.5,r,r*.2,0,0,TAU);c.strokeStyle='#a895cf88';c.lineWidth=1.3;c.stroke()}
+  for(const x of[78,242]){c.save();c.translate(x,200);c.scale(1.6,1.6);OBJ.pillar(c,{x:0,y:0,k2:'#6f5f94'});c.restore()}
+  const l=cl((t-2.4)/1,0,1);if(l){c.globalAlpha=l*.55;c.fillStyle=lg(c,125,0,195,0,'#fff3b000','#fffbe0','#fff3b000');c.fillRect(125,0,70,202);c.globalAlpha=1}
+  const st=f=>ILHAS.forEach((I,i)=>{const b=.4+i*.35;if(t<b)return;const a=T*1.5+i*TAU/5,z=sn(a);if((z>0)!==f)return;const u=Math.max(0,t-3.2-i*.38),y=150+z*11-u*u*95,x=160+cs(a)*46*(1-cl(u*.5,0,.85)),s=cl((t-b)*3,0,1);if(u>0)for(let j=1;j<9;j++)glow(c,x,y+j*8,8-j*.6,I.cor,.5-j*.05);glow(c,x,y,19*s,I.cor,.9);gem(c,x,y,7*s,I.cor)});
+  st(false);c.save();c.translate(160,203);c.scale(1.9,1.9);drawChar(c,0,0,0,0,0,visual());drawNimbus(c,24,-22,.9);c.restore();st(true);
+  legenda(c,'As cinco Pedras Elementais respondem ao seu chamado...',Math.min((t-.4)*2,(5.6-t)*3));clar(c,'#05081c',(t-5.4)/.6)}
+ else if(t<11){const q=t-6;c.fillStyle=lg(c,0,0,0,VH,'#0b0a2b','#322060');c.fillRect(0,0,VW,VH);est(c);const s=cl(q/1.3,0,1),e=1-(1-s)**3,R=66*(1-cl((q-2.5)/1.4,0,1)**2),an=q*.5+Math.max(0,q-1.4)**2.5*.75-Math.PI/2,p=ILHAS.map((_,i)=>[160+cs(an+i*TAU/5)*R,lerp(290,112,e)+sn(an+i*TAU/5)*R]);
+  if(q<3.95){const a=cl((q-1.1)*2,0,1);if(a){c.globalAlpha=a;for(let i=0;i<5;i++)for(const j of[1,2])ln(c,[...p[i],...p[(i+j)%5]],j>1?'#ffffff55':'#fff6cc',j>1?.8:1.8);c.globalAlpha=1}p.forEach((v,i)=>{glow(c,v[0],v[1],23,ILHAS[i].cor,1);gem(c,v[0],v[1],8,ILHAS[i].cor)})}
+  if(q>3)estrela(c,160,112,cl((q-3)*1.2,0,1)**2*24+Math.max(0,q-4)*90);legenda(c,'Unidas, elas despertam a Luz do Equilíbrio!',Math.min((q-.5)*2,(4.1-q)*3));clar(c,'#05081c',1-q*2);clar(c,'#ffffff',(q-4.05)/.7)}
+ else{const ks=[0,1,2,3,4].map(i=>cl((t-11.6-i*2.6)/1.1,0,1)),K=ks.reduce((a,b)=>a+b)/5,f4=cl((t-24.6)/2,0,1);c.fillStyle=lg(c,0,0,0,VH,mix('#1e0f3a','#3f9fe0',K),mix('#59336f','#d8f3ff',K));c.fillRect(0,0,VW,VH);est(c,1-K);
+  if(f4){c.globalAlpha=f4;const X=283,Y=lerp(75,36,f4);glow(c,X,Y,72,'#ffe58a',.9);for(let i=0;i<12;i++){const a=i*TAU/12+T*.12;ln(c,[X+cs(a)*22,Y+sn(a)*22,X+cs(a)*29,Y+sn(a)*29],'#ffe9a0',2)}ball(c,X,Y,16,'#ffd24a');['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7','#9775fa'].forEach((k,i)=>{c.globalAlpha=f4*.5;c.beginPath();c.arc(160,205,150-i*4.5,Math.PI,0);c.strokeStyle=k;c.lineWidth=4.6;c.stroke()});c.globalAlpha=1}
+  for(let i=0;i<7;i++)nuvem(c,((i*83+T*5)%440)-70,30+(i*61)%190,i%3,K>.5?'#ffffff':'#54406e',.4);
+  const ord=[0,1,4,2,3];for(const i of ord)miniIlha(c,i,ks[i]);
+  if(t<26)estrela(c,160,30,11+sn(T*4));
+  for(let i=0;i<5;i++){const u=t-11-i*2.6;if(u>0&&u<1.9){const [x,y]=POSC[i],g=cl(u/.6,0,1),a=cl((1.9-u)*1.5,0,1);c.globalAlpha=a;const X=lerp(160,x,g),Y=lerp(30,y-5,g);ln(c,[160,30,X,Y],ILHAS[i].cor+'66',9);ln(c,[160,30,X,Y],'#ffffff',2.6);if(u>.6){const w=u-.6;c.beginPath();c.ellipse(x,y-5,w*58,w*23,0,0,TAU);c.strokeStyle=ILHAS[i].cor;c.lineWidth=3.5;c.stroke();glow(c,x,y-12,45,ILHAS[i].cor,1-w)}c.globalAlpha=1}}
+  if(f4)for(let i=0;i<8;i++){const x=((t>50?T:t-24.6)*30+i*19+(i%3)*9)%400-40,y=55+(i*23)%48+sn(T+i)*3,w=sn(T*8+i)*2.8;qd(c,[x-5,y-w,x-2,y-2.4,x,y,x+2,y-2.4,x+5,y-w],null,'#2b3a5e',1.2)}
+  if(t<12.2)legenda(c,'A Luz do Equilíbrio se espalha por Aetheria...',Math.min((t-11.1)*4,(12.2-t)*5));else if(t<25.2){const i=Math.floor((t-12.2)/2.6),u=(t-12.2)%2.6;if(i<5)legenda(c,LEG[i],Math.min(u*5,(2.6-u)*5))}
+  if(t>25.4&&t<40){const a=cl((t-25.4)*1.5,0,1),b=cl((t-26.6)*1.5,0,1);c.globalAlpha=a;tx(c,'O equilíbrio voltou a Aetheria',145,27,17,'#ffe07a','center',700,'#4a2b0c');c.globalAlpha=b;tx(c,'A ciência venceu o caos.',145,45,11,'#ffffff','center',600,'#1d3560');c.globalAlpha=1}
+  clar(c,'#ffffff',1-(t-11)*2);if(t<40)clar(c,'#ffffff',(t-30)/.9)}
+ if(t<40)tx(c,'Toque ou aperte qualquer tecla para pular',VW-7,9,6.6,'#ffffffcc','right',500,'#0a143877')}
+
+/* ===== INTERFACE (HTML) ===== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let mk_=null;
+function modal(h,o={}){const m=$('modal');m.innerHTML='<div class="pn" role="dialog" aria-modal="true" style="'+(o.st||'')+'">'+h+'</div>';m.hidden=false;m.scrollTop=0;m.className=o.clear?'clear':'';mk_=o;soltaTeclas();const f=m.querySelector('.g,button');f&&!o.nf&&f.focus({preventScroll:true})}
+function fecha(){$('modal').hidden=true;$('modal').innerHTML='';mk_=null;document.activeElement&&document.activeElement.blur()}
+const liga=(id,f)=>{$(id).onclick=()=>{Som.init();Som.fx('clique');f()}};
+let toT;function toast(a,b){const t=$('toast');t.innerHTML='<div class="f">★ '+esc(a)+'</div><small>'+esc(b)+'</small>';t.className='y';clearTimeout(toT);toT=setTimeout(()=>t.className='',3600)}
+const toque=()=>document.body.classList.contains('touch');
+const CONTROLES=()=>toque()?'Use o direcional para andar, o botão Espada para atacar e o botão Falar para conversar, ler placas e ativar totens.':'Setas ou WASD: andar. Espaço ou J: atacar. E, K ou Enter: falar, ler placas e ativar totens. Esc ou I: menu. M: som.';
+
+/* diálogo com texto letra por letra */
+let FL=null;
+function falar(_,L,cb){FL={L,i:0,n:0,cb};$('dlg').hidden=false;soltaTeclas();linha()}
+function linha(){const [n,c]=FL.L[FL.i];FL.n=0;$('who').textContent=n;$('who').style.background=c;digita(0)}
+function digita(dt){if(!FL)return;const s=FL.L[FL.i][2],a=FL.n|0;if(dt&&a>=s.length)return;FL.n=Math.min(s.length,FL.n+dt*52);const b=FL.n|0;if((b/3|0)>(a/3|0))Som.fx('fala');$('txt').innerHTML=esc(s.slice(0,b))+'<span style="opacity:0">'+esc(s.slice(b))+'</span>';$('more').hidden=b<s.length}
+function avanca(){if(!FL)return;const s=FL.L[FL.i][2];if(FL.n<s.length){FL.n=s.length-.001;digita(.01);return}if(++FL.i<FL.L.length)return linha();const c=FL.cb;FL=null;$('dlg').hidden=true;if(J)J.cd=.25;c&&c()}
+
+/* desafio */
+function desafio(q,tit,sub,cb){const A=embaralha([[q.certa,1],...q.erradas.map(e=>[e,0])]);let fim=0;
+ modal('<h2>'+esc(tit)+'</h2><div class="sub">'+esc(sub)+'</div><p class="qq">'+esc(q.pergunta)+'</p><div id="ops">'+A.map((a,i)=>'<button class="op"><b>'+'ABCD'[i]+'</b><span>'+esc(a[0])+'</span></button>').join('')+'</div><div id="dk"></div><div id="rs" role="status"></div><div class="row"><button class="b" id="bd"></button><button class="b g" id="bc" hidden>Continuar</button></div>',{nf:1,quiz:i=>resp(i)});
+ const B=[...document.querySelectorAll('.op')],gr=P.cls==='cientista',bd=$('bd'),tx1='Pedir dica ao Nimbus ('+(gr?'grátis':CFG.precoDica+' cristais')+')';bd.textContent=tx1;if(!q.dica)bd.hidden=true;if(!gr&&P.cr<CFG.precoDica){bd.disabled=true;bd.textContent='Dica: '+CFG.precoDica+' cristais (você tem '+P.cr+')'}
+ bd.onclick=()=>{if(!gr)P.cr-=CFG.precoDica;Som.fx('cristal');bd.hidden=true;$('dk').innerHTML='<p class="tip"><b class="f">Nimbus:</b> '+esc(q.dica)+'</p>'};
+ const resp=i=>{if(fim||!B[i])return;fim=1;const ok=A[i][1];B.forEach((b,j)=>{b.disabled=true;if(A[j][1])b.classList.add('ok');else if(j===i)b.classList.add('no')});bd.hidden=true;Som.fx(ok?'certo':'errado');
+  $('rs').innerHTML='<div class="res"><strong style="color:'+(ok?'#8df5bd':'#ffb0bb')+'">'+(ok?'Correto!':'Ainda não...')+'</strong><p>'+esc(q.explicacao)+'</p>'+(ok?'':'<p><b>Você perdeu 1 coração. Releia a explicação: o desafio pode voltar!</b></p>')+'</div>';const b=$('bc');b.hidden=false;b.onclick=()=>{fecha();J.cd=.25;cb(!!ok)};setTimeout(()=>{if(b.isConnected){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}},250)};
+ B.forEach((b,i)=>b.onclick=()=>resp(i))}
+
+/* loja */
+function abrirLoja(){const c=P.compras,cheio=P.hp>=P.max*2;modal('<h2>Oficina do Borin</h2><div class="sub">Você tem '+P.cr+' cristais</div><h3>Poção de Orvalho ('+CFG.precoPocao+' cristais)</h3><p>Restaura todos os corações.</p><div class="row"><button class="b" id="l1">'+(cheio?'Sua vida já está cheia':'Comprar poção')+'</button></div><h3>Cristal-Coração ('+CFG.precoCoracao+' cristais)</h3><p>Aumenta em 1 o máximo de corações. Compras: '+c+' de 2.</p><div class="row"><button class="b" id="l2">'+(c>1?'Esgotado':'Comprar cristal')+'</button></div><div class="row"><button class="b g" id="lx">Voltar ao jogo</button></div>',{esc:fecha});
+ $('l1').disabled=cheio||P.cr<CFG.precoPocao;$('l2').disabled=c>1||P.cr<CFG.precoCoracao;$('l1').onclick=()=>{P.cr-=CFG.precoPocao;P.hp=P.max*2;Som.fx('coracao');abrirLoja()};$('l2').onclick=()=>{P.cr-=CFG.precoCoracao;P.compras++;P.max++;P.hp=P.max*2;Som.fx('conquista');abrirLoja()};liga('lx',fecha)}
+
+/* menu */
+function abrirMenu(){if(ocupado())return;const tt=P.ok+P.err;modal('<h2>'+esc(P.nome)+'</h2><div class="sub">'+CLASSES[P.cls][0]+' · '+CLASSES[P.cls][1]+'</div><h3>Pedras Elementais</h3><div class="st">'+ILHAS.map(i=>'<div style="opacity:'+(tem(i.id)?1:.55)+'"><i style="background:'+(tem(i.id)?i.cor:'#55618c')+'"></i>'+i.nome+'<br>'+P.totens[i.id].filter(x=>x).length+' de 3 totens</div>').join('')+'</div><h3>Conquistas</h3><div class="ac">'+Object.entries(CONQ).map(([k,c])=>'<div class="'+(P.conq[k]?'y':'')+'"><b>'+(P.conq[k]?'★ ':'')+c[0]+'</b><br>'+c[1]+'</div>').join('')+'</div><h3>Diário</h3><p style="margin:0">Acertos: <b>'+P.ok+'</b> · Erros: <b>'+P.err+'</b> · Aproveitamento: <b>'+(tt?Math.round(P.ok/tt*100)+'%':'–')+'</b><br>Cristais: <b>'+P.cr+'</b> · Corações: <b>'+(P.hp/2).toLocaleString('pt-BR')+' de '+P.max+'</b></p><p class="sub">Versão de testes: o progresso fica só nesta aba e some se a página for fechada.</p><div class="row"><button class="b" id="ms">Sair para o início</button><button class="b g" id="mv">Voltar ao jogo</button></div>',{esc:fecha});liga('mv',fecha);liga('ms',()=>{fecha();telaInicial()})}
+
+/* telas */
+function mostraJogo(v){$('top').hidden=!v;$('touch').hidden=!v;$('title').hidden=true;$('bS').textContent=P.cls==='mago'?'Orbe':'Espada'}
+let guardado=null;
+function telaInicial(){if(modo==='jogo')guardado={p:P,m:M.il&&M.arena?M.il.id:M.il?M.il.id:'acad'};modo='titulo';mostraJogo(false);const t=P;P=novoP();J=J||novoJ();entrar(mapaAcademia());P=t;Som.play('calma');const e=$('title');e.hidden=false;e.innerHTML='<h1>Reino <i>dos</i> Climas</h1><div class="s">Uma aventura pelos mistérios da Meteorologia</div><p>Explore cinco ilhas flutuantes, vença os Totens do Saber e recupere as Pedras Elementais. Inclui as Terras Capixabas, inspiradas no Espírito Santo.</p><div class="row">'+(guardado?'<button class="b g" id="tc">Continuar</button>':'')+'<button class="b '+(guardado?'':'g')+'" id="tn">Novo jogo</button><button class="b" id="th">Como jogar</button></div>';
+ liga('tn',()=>{e.hidden=true;intro(0)});liga('th',comoJogar);if(guardado)liga('tc',()=>{P=guardado.p;comeca(guardado.m)})}
+function comoJogar(){modal('<h2>Como jogar</h2><h3>No computador</h3><ul><li>Setas ou WASD: andar</li><li>Espaço ou J: atacar (ou falar, se houver alguém à frente)</li><li>E, K ou Enter: falar, ler placas e ativar totens</li><li>Esc ou I: menu. M: ligar e desligar o som</li><li>Nos desafios: teclas 1 a 4 ou A a D</li></ul><h3>No celular ou tablet</h3><ul><li>Direcional à esquerda para andar</li><li>Botões Espada e Falar à direita. Toque na conversa para avançar</li></ul><h3>Sua missão</h3><p>Em cada ilha, ative os 3 Totens do Saber para abrir o Portão do Guardião. Na arena, responda ao Cristal da Sabedoria para quebrar o escudo e então ataque. Com as cinco pedras, enfrente Malgron na torre.</p><div class="row"><button class="b g" id="cv2">Voltar</button></div>',{esc:fecha});liga('cv2',fecha)}
+function intro(i){modal('<canvas id="ic" width="900" height="330" style="width:100%;border-radius:16px;display:block;margin-bottom:14px"></canvas><h2>'+INTRO[i][0]+'</h2><p style="font-size:18px;min-height:108px">'+INTRO[i][1]+'</p><div class="row"><button class="b" id="ip">Pular</button><button class="b g" id="in">Continuar</button></div>',{anima:()=>desIntro(i)});liga('ip',criar);liga('in',()=>i<3?intro(i+1):criar())}
+function desIntro(i){const e=$('ic');if(!e)return;const c=e.getContext('2d');c.setTransform(3,0,0,3,0,0);const d=i===2;c.fillStyle=lg(c,0,0,0,110,d?'#1b0d35':i===3?'#26407e':'#49b1dc',d?'#6b3a80':i===3?'#d99a7c':'#ffe9bd');c.fillRect(0,0,300,110);for(let k=0;k<6;k++)nuvem(c,((k*67+T*6)%410)-70,15+(k*37)%90,k%3,d?'#4a3163':'#ffffff',.55);
+ const im=(n,x,y,s,k)=>{c.save();c.translate(x-POSC[n][0]*s,y-POSC[n][1]*s);c.scale(s,s);miniIlha(c,n,k);c.restore()};
+ if(i===0){im(0,65,62,.9,1);im(1,235,66,.85,1);im(4,150,78,1,1)}
+ if(i===1)ILHAS.forEach((I,k)=>{const x=50+k*50,y=55+sn(T*2+k)*5;glow(c,x,y,34,I.cor,.9);gem(c,x,y,14,I.cor)});
+ if(i===2){im(3,52,74,.8,0);im(2,250,78,.8,0);c.save();c.translate(150,60);c.scale(1.25,1.25);BOSS.malgron(c,0);c.restore()}
+ if(i===3){glow(c,150,52,75,'#fff0b0',.9);c.save();c.translate(150,100);c.scale(2.5,2.5);c.globalAlpha=1;drawChar(c,0,0,3,0,0,{skin:PELES[1],cloth:ROUPAS[0],hair:CABELOS[1],hs:0,cape:'#d8434e'});drawNimbus(c,18,-22,.9);c.restore()}}
+let CR={nome:'',cls:'guerreiro',r:0,c:1,e:0,p:1,d:0};
+function criar(){const sw=(k,L,rot)=>'<h3>'+rot+'</h3><div class="fl">'+L.map((c,i)=>'<button class="sw" data-k="'+k+'" data-v="'+i+'" style="background:'+c+'" aria-label="'+rot+' '+(i+1)+'"></button>').join('')+'</div>';
+ modal('<h2>Crie seu personagem</h2><div class="cr" style="margin-top:14px"><div style="text-align:center"><canvas id="pv" width="380" height="440"></canvas><div class="row" style="margin-top:10px"><button class="b" id="cg">Girar</button></div></div><div><label for="nm" class="f">Nome</label><input id="nm" maxlength="14" placeholder="Aventureiro" autocomplete="off"><h3>Classe</h3><div class="cls">'+Object.entries(CLASSES).map(([k,c])=>'<button class="ch" data-k="cls" data-v="'+k+'">'+c[0]+'<small>'+c[1]+'</small></button>').join('')+'</div></div></div>'+sw('r',ROUPAS,'Cor da roupa')+sw('c',CABELOS,'Cor do cabelo')+'<h3>Estilo do cabelo</h3><div class="fl">'+ESTILOS.map((s,i)=>'<button class="ch" data-k="e" data-v="'+i+'">'+s+'</button>').join('')+'</div>'+sw('p',PELES,'Tom de pele')+'<div class="row"><button class="b g" id="cc">Começar a aventura</button></div>',{nf:1,st:'width:min(720px,100%)',anima(){const e=$('pv');if(!e)return;const c=e.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,380,440);c.translate(190,375);c.scale(8.6,8.6);drawChar(c,0,0,CR.d,T*8,1,visual({cls:CR.cls,look:CR}))}});
+ $('nm').value=CR.nome;$('nm').oninput=e=>CR.nome=e.target.value;const at_=()=>document.querySelectorAll('[data-k]').forEach(b=>{const o=String(CR[b.dataset.k])===b.dataset.v;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});at_();
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;CR[k]=k==='cls'?b.dataset.v:+b.dataset.v;Som.fx('clique');at_()});liga('cg',()=>CR.d=[2,0,3,1][CR.d]);
+ liga('cc',()=>{P=novoP(CR.nome.trim(),CR.cls,{r:CR.r,c:CR.c,e:CR.e,p:CR.p});guardado=null;comeca('acad',1)})}
+const novoJ=()=>({x:0,y:0,d:0,ph:0,mv:0,inv:0,cd:0,atk:0,cast:0,kx:0,ky:0});
+function comeca(m,novo){fecha();$('title').hidden=true;comecou=true;transicao(()=>{J=novoJ();modo='jogo';entrar(m==='acad'?mapaAcademia():mapaIlha(IL[m]));mostraJogo(true)},()=>{if(novo)nimbus('Oi! Fale com a Mestra Elara, na porta da Academia, ao norte da fonte!',6)})}
+function telaFinal(){$('top').hidden=true;modal('<h2 style="text-align:center">O equilíbrio voltou a Aetheria</h2><p style="text-align:center">As cinco Pedras Elementais brilham outra vez, e os Guardiões cuidam do tempo e do clima de cada ilha. A ciência foi a sua maior arma.</p><div class="cert"><h3>Certificado de Guardião do Clima</h3><p>A Ordem dos Guardiões do Clima reconhece</p><div class="n">'+esc(P.nome)+'</div><p style="margin:0"><b>'+CLASSES[P.cls][0]+'</b></p><p>por recuperar as cinco Pedras Elementais e derrotar Malgron com o poder do conhecimento científico.</p><p><b>Acertos: '+P.ok+' · Cristais: '+P.cr+' · '+new Date().toLocaleDateString('pt-BR')+'</b></p></div><div class="row"><button class="b" id="fj">Jogar de novo</button><button class="b g" id="fc">Continuar explorando</button></div>',{clear:1,st:'background:#0e1c44e8'});
+ liga('fc',()=>comeca('acad'));liga('fj',()=>{P=novoP();guardado=null;comecou=false;fecha();telaInicial()})}
+
+/* ===== ENTRADA: teclado e toque ===== */
+const MK={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
+function soltaTeclas(){for(const k in keys)keys[k]=0;joy.x=joy.y=0;$('knob').style.transform=''}
+addEventListener('keydown',e=>{Som.init();if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.code;
+ if(modo==='cena'){if(!e.repeat){e.preventDefault();fimCena()}return}
+ if(!$('modal').hidden){if(e.target.tagName==='INPUT'||e.repeat)return;if(mk_&&mk_.quiz){const i={Digit1:0,Numpad1:0,KeyA:0,Digit2:1,Numpad2:1,KeyB:1,Digit3:2,Numpad3:2,KeyC:2,Digit4:3,Numpad4:3,KeyD:3}[c];if(i!==undefined)mk_.quiz(i)}if(c==='Escape'&&mk_&&mk_.esc)mk_.esc();return}
+ if(modo!=='jogo')return;if(c==='KeyM'&&!e.repeat)return Som.toggle();
+ if(FL){if(/Space|Enter|KeyE|KeyK|KeyJ/.test(c)){e.preventDefault();if(!e.repeat)avanca()}return}
+ if(MK[c]){e.preventDefault();keys[MK[c]]=1;return}
+ if(c==='Space'||c==='KeyJ'){e.preventDefault();if(!e.repeat)acao()}else if(/^(KeyE|KeyK|Enter|NumpadEnter)$/.test(c)){e.preventDefault();if(!e.repeat)interage()}else if(c==='Escape'||c==='KeyI')abrirMenu()});
+addEventListener('keyup',e=>{if(MK[e.code])keys[MK[e.code]]=0});
+addEventListener('blur',soltaTeclas);
+addEventListener('pointerdown',e=>{Som.init();if(e.pointerType==='touch'&&!toque()){document.body.classList.add('touch');ajusta()}if(modo==='cena'){fimCena()}},true);
+$('dlg').onclick=avanca;$('bSom').onclick=e=>{Som.init();Som.toggle();e.target.blur()};$('bMenu').onclick=e=>{e.target.blur();abrirMenu()};
+{const j=$('joy');let id=null;const mv=e=>{if(e.pointerId!==id)return;const r=j.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/46,y=(e.clientY-r.top-r.height/2)/46;const l=hyp(x,y);if(l>1){x/=l;y/=l}$('knob').style.transform='translate('+x*40+'px,'+y*40+'px)';if(l<.25||ocupado()){joy.x=joy.y=0}else{const a=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4;joy.x=Math.round(cs(a)*100)/100;joy.y=Math.round(sn(a)*100)/100}},fim=e=>{if(e.pointerId===id){id=null;joy.x=joy.y=0;$('knob').style.transform=''}};
+ j.onpointerdown=e=>{id=e.pointerId;j.setPointerCapture(id);mv(e)};j.onpointermove=mv;j.onpointerup=j.onpointercancel=fim;
+ $('bS').onpointerdown=e=>{e.preventDefault();FL?avanca():acao()};$('bF').onpointerdown=e=>{e.preventDefault();FL?avanca():interage()}}
+addEventListener('contextmenu',e=>{if(toque())e.preventDefault()});
+addEventListener('beforeunload',e=>{if(comecou){e.preventDefault();e.returnValue=''}});
+
+/* ===== AJUSTE DE TELA E LAÇO PRINCIPAL ===== */
+function ajusta(){const W=innerWidth,H=innerHeight,r=toque()&&H>W,m=r?0:toque()?4:10,w=Math.min(W-m*2,(H-m*2)*4/3),h=w*.75,s=$('stage').style;s.width=w+'px';s.height=h+'px';s.left=(W-w)/2+'px';s.top=(r?Math.max(0,Math.min((H-h-190)/2,H*.12)):(H-h)/2)+'px';$('stage').classList.toggle('small',w<600)}
+addEventListener('resize',ajusta);
+if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
+let ant=0;function quadro(t){requestAnimationFrame(quadro);const dt=Math.min((t-ant)/1000||0,.05);ant=t;update(dt);render();if(mk_&&mk_.anima&&!$('modal').hidden)mk_.anima()}
+ajusta();telaInicial();requestAnimationFrame(quadro);
+</script>
+</body>
+</html>
